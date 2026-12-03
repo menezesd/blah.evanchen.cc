@@ -291,10 +291,12 @@ we want the two shaded areas in the left figure sum to the one on the right.
 
 Using the base times height argument, this time to $bf(w)$,
 we get the same conclusion as in the earlier case.
-(Alternatively, one can be more geometric:
+
+Alternatively, one can be more geometric:
 you can cut the little triangle in the bottom,
-formed by $bf(0)$, $bf(v)_1$ and $bf(v)_1+bf(v)_2$,
-and slide it upwards.)
+formed by $bf(0)$, $bf(v)_1$ and $bf(v)_1+bf(v)_2$, and slide it upwards.
+
+#todo[illustrate the sliding argument]
 
 #h4[Signed areas make all cases work out]
 Truthfully, we probably want to think a bit about cases because of the signed areas.
