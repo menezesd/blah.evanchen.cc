@@ -81,7 +81,9 @@ I think students are convinced that @thm-wedge-basis _has_ to be true,
 even though they cannot prove it.
 In fact, it seems so obvious that some students don't even realize it _needs_ to be proved.
 
-=== Orthogonality is late
+=== Nouns before verbs: somewhat postponing the linear map
+
+=== Linear before quadratic: really postponing dot products
 
 We don't start taking the dot product until Phase V.
 I intentionally want to stretch out the part of the class that doesn't depend on it,
