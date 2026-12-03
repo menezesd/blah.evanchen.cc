@@ -75,6 +75,9 @@
 #include "src/compdet.typ"
 #pagebreak()
 
+#include "src/trace.typ"
+#pagebreak()
+
 #part[Phase III --- Systems of equations]
 #include "src/echelon.typ"
 #pagebreak()
