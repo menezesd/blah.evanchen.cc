@@ -106,7 +106,7 @@
 #pagebreak()
 
 #part[Appendix]
-#include "src/pfwedge.typ"
+#include "src/pfdot.typ"
 #pagebreak()
 
-#include "src/pfdot.typ"
+#include "src/pfwedge.typ"
