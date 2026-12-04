@@ -337,7 +337,7 @@ From this we can conclude:
 ] <thm-dimension>
 #proof[
   If $bf(w)_1$, ..., $bf(w)_m$ is another basis,
-  then apply the Steinitz exchange lemma twice
+  then apply Steinitz exchange lemma twice
   (flipping the roles the second time around) to get both $m >= n$ and $n >= m$.
   It follows that $n = m$.
 ]

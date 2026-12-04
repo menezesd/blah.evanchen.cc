@@ -570,7 +570,7 @@ So @thm-wedge-lin-indp is doing some real work here.
   &<==> "The parallelepiped formed by" bf(v)_1, bf(v)_2, bf(v)_3 "has volume" 0 \
   &<==> bf(v)_1 and bf(v)_2 and bf(v)_3 = 0. $
 
-  This gives the idea of a geometric proof of @thm-wedge-lin-indp,
+  This gives the idea of a geometric proof to @thm-wedge-lin-indp,
   although to make it a full proof one would have to more carefully define "volume".
   But it could be made to work, and could be generalized to any $k$.
 ]

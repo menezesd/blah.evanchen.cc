@@ -23,7 +23,7 @@
 
 #exerstar[Cauchy-Binet formula][
   Let $n >= s >= 1$ be integers,
-  and let $A$ and $B$ be an $s times n$ matrix and an $n times s$ matrix, respectively.
+  and let $A$ and $B$ be an $s times n$ matrix and $n times s$ matrix, respectively.
   (Hence $A B$ is an $s times s$ matrix.)
   For any subset $S subset.eq {1, 2, ..., n}$ with $abs(S) = s$,
   we let $A_S$ be the $s times s$ submatrix of $A$ of the columns with indices in $S$

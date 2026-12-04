@@ -69,8 +69,8 @@ $ vec(x_1, dots.v, x_n) + vec(y_1, dots.v, y_n) :=
   #h(2em) "and" #h(2em)
   c dot vec(x_1, dots.v, x_n) := vec(c x_1, dots.v, c x_n). $
 
-Strictly speaking, to officially certify $RR^n$ is a vector space,
-I would then have to manually verify the seven axioms (i)--(vii) above are true.
+Strictly speaking, to then officially certify $RR^n$ is a vector space,
+I would have to manually verify the seven axioms (i)--(vii) above are true.
 This is almost tautological; they follow from the corresponding axioms about real numbers.
 For example, because addition of real numbers is commutative,
 it follows directly (by looking at each component)

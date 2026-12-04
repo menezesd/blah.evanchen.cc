@@ -65,7 +65,7 @@ The general answer you'll get from a mathematician is this:
     (the exchange step fails over $ZZ$),
     and results like @propn-50-off-basis and @thm-basis-completion are just false with $ZZ$ instead of $RR$.
 
-  - However, $QQ$, the _rational numbers_, does form a field.
+  - However, $QQ$, the _rational numbers_, do form a field.
 ]
 
 Like before, the formal definition is a list of axioms;
@@ -97,7 +97,7 @@ This book will only consider four kinds of fields as the base field of a vector 
 
 == $star.filled$ Vector spaces over $QQ$
 
-You can also replace the word "real"/"complex" with "rational", and it's OK.
+You can replace the word "real"/"complex" with "rational", and it's also OK.
 However, the tradition is to say "$QQ$-vector space" rather than "rational vector space".
 As before, this change works fine.
 But the examples can feel quite different; these types of vector spaces come up in number theory.

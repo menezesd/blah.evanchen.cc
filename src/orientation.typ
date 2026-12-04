@@ -148,7 +148,7 @@ and any object that passes the wishlist is covered by the definition.#footnote[I
   you've written code before,
   one possible analogy is "mathematical #link("https://en.wikipedia.org/wiki/API")[API]".
   For example, suppose I run an online school,
-  and I'm using the #link("https://docs.stripe.com/api")[Stripe API] to handle credit card payments.
+  and I'm using #link("https://docs.stripe.com/api")[Stripe API] to handle credit card payments.
   Stripe's documentation makes me some promises like,
   when I call `redirectToCheckout` in this way, this will happen.
   Importantly, I never know nor care how Stripe's server is written.

@@ -39,7 +39,7 @@ even though it's because we secretly know the Leibniz formula already.
 Because our definition of $Lam^2 V$ involves decreeing lots of things like $bf(v) and bf(v) = 0$
 or $(bf(v)_1 + bf(v)_2) and bf(w) = bf(v)_1 and bf(w) + bf(v)_2 and bf(w)$,
 we need to verify a _lot_ of things to make sure that @def-wedge-dot-2 both makes sense
-and also satisfies the axioms for an inner product.
+and also satisfies the axioms for inner product.
 #todo[did we decide if we are going to do inner product space here?]
 For the sake of not boring the reader to tears, I'm not going to actually write that out.
 The point is that every property we need to verify turns into some formula,
@@ -65,8 +65,8 @@ In the case of general $k$, the analog of @def-wedge-dot-2 is:
 This is the Leibniz formula for determinant on the matrix
 whose $(i,j)$th entry is $bf(v)_i dot bf(w)_j$, but again,
 we can't use the word determinant because of the circular reasoning issue.
-That's why @def-wedge-dot-k is also officially given as a "formula pulled out of thin air",
+That's why @def-wedge-dot-k is also officially given as "formula pulled out of thin air",
 even though secretly we know exactly where the formula is going to come from.
 
 One then has to mess with the formulas for a while and again prove @def-wedge-dot-k
-makes sense and satisfies the axioms for an inner product.
+makes sense and satisfies the axioms for inner product.
