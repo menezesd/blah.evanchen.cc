@@ -7,6 +7,11 @@ aimed at students who would consider majoring in math.
 
 == Prerequisites
 
+This book assumes only high-school algebra and a willingness to read and write short proofs.
+You do _not_ need calculus, multivariable calculus, or abstract algebra.
+(A few scattered examples and optional exercises mention derivatives of polynomials or complex numbers,
+and you can skip those examples and exercises without losing the main thread.)
+
 == Notes to fellow instructors
 
 If you are using these notes for your own course,
@@ -82,6 +87,14 @@ even though they cannot prove it.
 In fact, it seems so obvious that some students don't even realize it _needs_ to be proved.
 
 === Nouns before verbs: somewhat postponing the linear map
+
+Phase I spends six chapters on vector spaces, bases, dimension, subspaces, wedge products, and fields
+before linear maps ever appear in Phase II.
+There is a simple pedagogical reason for this ordering:
+students need time to get comfortable with the _objects_ of linear algebra---especially vector spaces
+other than $RR^n$, such as polynomial spaces $PP_n$, exterior powers $Lam^k V$, and binary spaces $FF_2^n$---before studying maps between them.
+Once students instinctively ask for the dimension and a basis of every new space they meet,
+linear maps and their matrix encodings arrive as a natural continuation rather than a second wall of abstraction.
 
 === Linear before quadratic: really postponing dot products
 

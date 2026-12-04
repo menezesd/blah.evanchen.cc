@@ -233,13 +233,37 @@ You have to pay attention to the following things:
 - The order is a little bit unnatural: in $S compose T$, you apply the map $T$ on the right _first_.
   Accordingly, in the matrix shorthand $N M$, the matrix $M$ is the first to be used.
 
-#todo[warning]
+#warning(title: [Warning: Matrix multiplication is not commutative and dimensions must match])[
+  Two traps catch beginners constantly:
+  - *Dimension mismatch:* You can multiply a $p times m$ matrix $N$ by an $m times n$ matrix $M$
+    (producing a $p times n$ matrix $N M$), because the inner dimensions match ($RR^n ->^M RR^m ->^N RR^p$).
+    If the number of columns of $N$ does not equal the number of rows of $M$,
+    then the product $N M$ is a type error.
+  - *Order matters:* Even when $M$ and $N$ are both $n times n$ square matrices (with $n >= 2$),
+    $N M$ and $M N$ are usually _different_.
+    For example,
+    $ mat(1, 1; 0, 1) mat(1, 0; 1, 1) = mat(2, 1; 1, 1)
+      #h(1.5em) != #h(1.5em)
+      mat(1, 1; 1, 2) = mat(1, 0; 1, 1) mat(1, 1; 0, 1). $
+]
 
 == Matrix multiplication <sec-matrix-mult>
 
 At this point, we can spell out the procedure for multiplying two matrices.
 
-#todo[write the standard recipe]
+#recipe(title: [Column-by-column matrix multiplication])[
+  Suppose that $N$ is a $p times m$ matrix encoding $S : RR^m -> RR^p$, and $M$ is an $m times n$ matrix
+  encoding $T : RR^n -> RR^m$ with columns $bf(c)_1, ..., bf(c)_n$ in $RR^m$.
+  Because column $j$ of $N M$ must equal $(S compose T)(bf(e)_j) = S(T(bf(e)_j)) = N bf(c)_j$,
+  we compute $N M$ one column at a time:
+  $ N M = mat(
+      bar.v, bar.v, , bar.v;
+      N bf(c)_1, N bf(c)_2, dots.c, N bf(c)_n;
+      bar.v, bar.v, , bar.v
+    ). $
+  In other words, apply the left matrix $N$ separately to each column of the right matrix $M$,
+  and then glue the resulting column vectors side by side.
+]
 
 Most linear algebra books will start you off with this as the _definition_,
 which I think is a mistake.
@@ -251,16 +275,35 @@ However, for us, the recipe is a _theorem_:
 we can _derive_ how to get the encoding of $S compose T$
 given the encodings of $S$ and $T$.
 
-/*
-As an aside, this should explain why matrix multiplication is associative but not commutative:
+As an aside, this correspondence explains why matrix multiplication is associative but not commutative:
 
-- Because #link("https://w.wiki/BAHh")[function composition is associative],
-  so is matrix multiplication.
+- Because #link("https://en.wikipedia.org/wiki/Function_composition#Properties")[function composition is associative],
+  so is matrix multiplication: $(P N) M = P (N M)$ for matrices $P$, $N$, and $M$ whenever the dimensions match.
 - Because function composition is _not_ commutative in general,
   matrix multiplication isn't either.
-*/
 
-#todo[write out the high school recipe]
+What about the entry-by-entry recipe taught in high school?
+Let's derive it from our column recipe.
+Let $N$ be a $p times m$ matrix and let $M$ be an $m times n$ matrix.
+Write $N_(i k)$ for the entry in row $i$ and column $k$ of $N$, and $M_(k j)$ for the entry in row $k$ and column $j$ of $M$.
+The $j$th column of $M$ is $bf(c)_j = sum_(k=1)^m M_(k j) bf(e)_k$, so the $j$th column of $N M$ is
+$ N bf(c)_j = sum_(k=1)^m M_(k j) (N bf(e)_k). $
+Reading off the $i$th coordinate of this column vector picks out entry $N_(i k)$ from $N bf(e)_k$,
+which establishes the following formula.
+
+#propn[Entrywise matrix multiplication formula][
+  If $N$ is a $p times m$ matrix and $M$ is an $m times n$ matrix,
+  then for $1 <= i <= p$ and $1 <= j <= n$, the $(i, j)$-entry of $N M$ is
+  $ (N M)_(i j) = sum_(k=1)^m N_(i k) M_(k j)
+    = N_(i 1) M_(1 j) + N_(i 2) M_(2 j) + dots.c + N_(i m) M_(m j), $
+  the sum of products of corresponding entries from the $i$th _row_ of $N$ and the $j$th _column_ of $M$.
+]
+
+#example(title: [Checking the entrywise formula])[
+  Let's compute the $(2, 1)$-entry of $mat(5, 6; 7, 8; 9, 10) mat(1, 2; 3, 4)$ from @ques-mult-1234-5678.
+  Pairing row $2$ of the left matrix ($7, 8$) with column $1$ of the right matrix ($1, 3$) yields
+  $7 dot 1 + 8 dot 3 = 31$, matching our earlier column calculation.
+]
 
 == Example: trig addition formula
 
@@ -295,6 +338,35 @@ So the trig addition formulas you might have learned in high school
 actually are a free consequence of the work we've done up until now.
 
 == Example: matrix powers (reprise)
+
+In @sec-linmap-powers, we iterated an endomorphism $T : V -> V$ to form $T^k$ for a positive integer $k$.
+When $T$ is encoded by an $n times n$ matrix $M$, the map $T^k$ is encoded by the matrix power
+$ M^k := underbrace(M M dots.c M, k "times"), $
+with the convention $M^0 := I_n$.
+
+#example(title: [Fibonacci numbers via matrix powers])[
+  Recall the Fibonacci map $T : RR^2 -> RR^2$ given by $T(⟨a, b⟩) = ⟨a + b, a⟩$.
+  Since $T(bf(e)_1) = ⟨1, 1⟩$ and $T(bf(e)_2) = ⟨1, 0⟩$, its matrix encoding is
+  $ M = mat(1, 1; 1, 0). $
+  Computing the first few powers gives
+  $ M^2 = mat(2, 1; 1, 1), #h(1.5em)
+    M^3 = mat(3, 2; 2, 1), #h(1.5em)
+    M^4 = mat(5, 3; 3, 2), #h(1.5em)
+    M^5 = mat(8, 5; 5, 3). $
+  Induction on $k >= 1$ shows that
+  $ M^k = mat(F_(k+1), F_k; F_k, F_(k-1)), $
+  where the Fibonacci sequence satisfies $F_0 = 0$ and $F_1 = 1$, together with $F_(n+1) = F_n + F_(n-1)$ for every integer $n >= 1$.
+  Using $M^(2k) = M^k M^k$ (repeated squaring), a computer can calculate $F_(1000)$ in only a handful of
+  $2 times 2$ matrix multiplications instead of $1000$ additions!
+]
+
+#example(title: [Powers of a rotation matrix])[
+  If $R_theta = mat(cos theta, -sin theta; sin theta, cos theta)$ encodes counterclockwise rotation by $theta$,
+  then for every positive integer $k$, applying $R_theta$ a total of $k$ times rotates by $k theta$,
+  so with no algebra we know that
+  $ mat(cos theta, -sin theta; sin theta, cos theta)^k
+    = mat(cos(k theta), -sin(k theta); sin(k theta), cos(k theta)). $
+]
 
 == General vector spaces
 
@@ -349,7 +421,29 @@ The point is just that if we have general vector spaces $V$ and $W$,
 and we want to use matrix encoding for a map $T : V -> W$,
 we first pick a basis for each space and then treat $V$ and $W$ like we did $RR^n$ and $RR^m$.
 
-#todo[examples with $PP_n$]
+#example(title: [Differentiation on $PP_3$])[
+  Consider the differentiation map $D : PP_3 -> PP_2$ defined by $D(f) = f'$.
+  Fix the standard basis $(1, x, x^2, x^3)$ for $PP_3$ and the standard basis $(1, x, x^2)$ for $PP_2$.
+  Evaluating $D$ on each domain basis vector gives
+  $ D(1) = 0, #h(1.5em) D(x) = 1, #h(1.5em) D(x^2) = 2x, #h(1.5em) D(x^3) = 3x^2. $
+  Writing the coordinates of these four outputs in the codomain basis $(1, x, x^2)$ as columns produces
+  the $3 times 4$ matrix
+  $ D = mat(0, 1, 0, 0; 0, 0, 2, 0; 0, 0, 0, 3). $
+  Let's test this encoding on the polynomial $f$ given by $f(x) = 5 + 4x + 3x^2 + 2x^3$, which has coordinate vector $⟨5, 4, 3, 2⟩$:
+  $ mat(0, 1, 0, 0; 0, 0, 2, 0; 0, 0, 0, 3) vec(5, 4, 3, 2) = vec(4, 6, 6), $
+  which encodes $4 + 6x + 6x^2 = f'(x)$.
+]
+
+#example(title: [The shift map on $PP_2$])[
+  Define the linear map $S : PP_2 -> PP_2$ by $(S f)(x) = f(x + 1)$,
+  and fix the basis $(1, x, x^2)$ for both domain and codomain.
+  Evaluating $S$ on each basis vector gives
+  $ S(1) &= 1 = 1 dot 1 + 0 dot x + 0 dot x^2, \
+    S(x) &= x + 1 = 1 dot 1 + 1 dot x + 0 dot x^2, \
+    S(x^2) &= (x + 1)^2 = 1 dot 1 + 2 dot x + 1 dot x^2. $
+  Putting the coefficient columns side by side yields the $3 times 3$ matrix
+  $ S = mat(1, 1, 1; 0, 1, 2; 0, 0, 1). $
+]
 
 == Similar matrices
 

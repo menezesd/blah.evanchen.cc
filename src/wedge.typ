@@ -296,7 +296,12 @@ Alternatively, one can be more geometric:
 you can cut the little triangle in the bottom,
 formed by $bf(0)$, $bf(v)_1$ and $bf(v)_1+bf(v)_2$, and slide it upwards.
 
-#todo[illustrate the sliding argument]
+#figure(
+  image("/figures/wedge-slide.svg", width: auto),
+  caption: [Cutting the bottom triangle formed by $bf(0)$, $bf(v)_1$, and $bf(v)_1 + bf(v)_2$
+    and translating it upward by $bf(w)$ rearranges the two blue parallelograms
+    into the green parallelogram.],
+) <fig-wedge-slide>
 
 #h4[Signed areas make all cases work out]
 Truthfully, we probably want to think a bit about cases because of the signed areas.
@@ -460,11 +465,16 @@ from our earlier example is this:
 To elaborate on the two italicized words:
 
 - A _parallelepiped_#footnote[god this is impossible to spell]
-  formed by three vectors is the solid figure shown in the figure TODO.
+  formed by three vectors is the solid figure shown in @fig-wedge-parallelepiped.
 - For _signed volume_, the so-called "right-hand rule"
   is used to choose plus versus minus.
   You can look up the right-hand rule if you want,
   but we won't elaborate on this further since it won't be relevant to us.
+
+#figure(
+  image("/figures/wedge-parallelepiped.svg", width: auto),
+  caption: [The parallelepiped spanned by three vectors $bf(v)_1$, $bf(v)_2$, and $bf(v)_3$ in $RR^3$.],
+) <fig-wedge-parallelepiped>
 
 In principle it would be possible to write a full analogy to
 @sec-2d-wedge-area for $k = 3$ as well.

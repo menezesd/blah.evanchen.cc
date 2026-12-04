@@ -2,22 +2,13 @@
 
 = Dot products <ch-dot>
 
-#danger[
-  *THIS CHAPTER HAS NOT BEEN WRITTEN YET.*
-  For now, this is just a dump of loosely corresponding content from Napkin/LAMV.
-]
+Way back in @sec-example-vspace, we posted a strict ban: you were allowed to add vectors
+and scale them by real numbers, but multiplying two vectors was forbidden.
+Four phases later, we are finally lifting that ban on $RR^n$ by introducing the *dot product*.
 
-The dot product is the first surprising result you'll see in this class,
-because it has _two_ definitions that look nothing alike,
-one algebraic and one geometric.
-Because of that, we'll be able to get a ton of mileage out of it.
-
-This will be a general theme across the course:
-almost every new concept we define will have some sort of "algebraic" side
-(like the coordinates for vector addition)
-and some "geometric" side.
-
-#todo[LAMV pointed to its vector-addition parallelogram figure here, which isn't in these notes.]
+The dot product is especially rewarding because it has _two_ definitions that look nothing alike---one
+algebraic and one geometric---and switching back and forth between them lets us translate
+geometry (lengths, angles, perpendicularity, closest points) straight into algebra.
 
 == Two different definitions of the dot product <sec-dot>
 
@@ -165,7 +156,7 @@ I point this out briefly so it's on the record,
 but you'll probably also internalize it automatically as you get
 more practice with actually computing the dot product.
 
-== Projection
+== Projecting onto a line
 
 Suppose $bf(v)$ and $bf(w)$ are two nonzero vectors in $RR^n$.
 Let $theta$ denote the angle between them.
@@ -214,12 +205,12 @@ See the purple vector in @fig-dot-project1.
 ]
 
 #rmk[
-  The projection only depends on the direction of $bf(w)$.
-  So if one had re-done the problem above with $bf(w) = vec(200, 300)$
-  instead of $vec(2,3)$, the answer would be the same.
+  The projection depends only on the direction of $bf(w)$.
+  So if we redid the problem above with $bf(w) = vec(400, 100)$
+  instead of $vec(4, 1)$, the answer would be the same.
 ]
 
-== Projection <sec-recipe-proj>
+== Scalar components and signed projections <sec-recipe-proj>
 
 This procedure last section works in general for any vectors, in any number of dimensions.
 The only catch is that we have to pay a bit of attention to $theta < 90 degree$
@@ -324,25 +315,83 @@ Let's also do the example in @fig-dot-project2.
     = (-9)/sqrt(17) vec(4/sqrt(17), 1/sqrt(17)) = vec(-36/17, -9/17). #qedhere $
 ]
 
+== Norms, Cauchy-Schwarz, and the triangle inequality
+
+Once we have the dot product on $RR^n$, the Euclidean length (or *norm*) of a vector
+$bf(v) = ⟨v_1, ..., v_n⟩$ in $RR^n$ is defined by
+$ |bf(v)| := sqrt(bf(v) dot bf(v)) = sqrt(v_1^2 + v_2^2 + dots.c + v_n^2). $
+From the geometric formula $bf(v) dot bf(w) = |bf(v)| |bf(w)| cos theta$ and the bound $|cos theta| <= 1$,
+we get a famous inequality---and we can also give a purely algebraic proof,
+without mentioning angles at all.
+
+#thm[Cauchy-Schwarz inequality][
+  For every pair of vectors $bf(v)$ and $bf(w)$ in $RR^n$,
+  $ |bf(v) dot bf(w)| <= |bf(v)| |bf(w)|, $
+  with equality if and only if $bf(v)$ and $bf(w)$ are linearly dependent.
+] <thm-cauchy-schwarz>
+
+#proof[
+  If $bf(w) = bf(0)$, then both sides equal $0$ and the two vectors are linearly dependent, so the claim holds.
+  Assume now that $bf(w) != bf(0)$.
+  For every real number $t$, the squared length of $bf(v) - t bf(w)$ is nonnegative:
+  $ 0 <= |bf(v) - t bf(w)|^2 = (bf(v) - t bf(w)) dot (bf(v) - t bf(w))
+    = |bf(w)|^2 t^2 - 2 (bf(v) dot bf(w)) t + |bf(v)|^2. $
+  Think of the right-hand side as a quadratic polynomial $a t^2 + b t + c$ in $t$
+  with $a = |bf(w)|^2 > 0$, $b = -2 (bf(v) dot bf(w))$, and $c = |bf(v)|^2$.
+  Because this quadratic never takes negative values, its discriminant $b^2 - 4 a c$ cannot be positive:
+  $ 4 (bf(v) dot bf(w))^2 - 4 |bf(v)|^2 |bf(w)|^2 <= 0, $
+  and dividing by $4$ gives $(bf(v) dot bf(w))^2 <= |bf(v)|^2 |bf(w)|^2$.
+  Taking square roots yields $|bf(v) dot bf(w)| <= |bf(v)| |bf(w)|$.
+  Moreover, equality holds if and only if the discriminant equals $0$,
+  which happens if and only if the quadratic has a real root $t_0$ with $|bf(v) - t_0 bf(w)|^2 = 0$;
+  that is, $bf(v) = t_0 bf(w)$, which (since $bf(w) != bf(0)$) means precisely that $bf(v)$ and $bf(w)$ are linearly dependent.
+]
+
+Cauchy-Schwarz immediately proves the familiar geometric fact that the shortest path between two points is a straight line:
+
+#cor[Triangle inequality][
+  For every pair of vectors $bf(v)$ and $bf(w)$ in $RR^n$,
+  $ |bf(v) + bf(w)| <= |bf(v)| + |bf(w)|. $
+] <cor-triangle-ineq>
+
+#proof[
+  Expand $|bf(v) + bf(w)|^2$ and apply @thm-cauchy-schwarz:
+  $ |bf(v) + bf(w)|^2 = |bf(v)|^2 + 2 (bf(v) dot bf(w)) + |bf(w)|^2
+    <= |bf(v)|^2 + 2 |bf(v)| |bf(w)| + |bf(w)|^2
+    = (|bf(v)| + |bf(w)|)^2. $
+  Taking square roots of both nonnegative sides gives $|bf(v) + bf(w)| <= |bf(v)| + |bf(w)|$.
+]
+
+#digression(title: [Digression: Abstract inner products and norms])[
+  Notice that our algebraic proof of @thm-cauchy-schwarz used only three wishlist properties of the dot product:
+  bilinearity, symmetry ($bf(v) dot bf(w) = bf(w) dot bf(v)$),
+  and positive definiteness ($bf(v) dot bf(v) > 0$ whenever $bf(v) != bf(0)$).
+  Every pairing $⟨bf(v), bf(w)⟩$ on an abstract real vector space $V$ obeying those three axioms
+  is called an *inner product*, and the induced norm $|bf(v)| := sqrt(⟨bf(v), bf(v)⟩)$ turns $V$ into a *normed vector space*.
+  For example, on the polynomial space $PP_n$, defining $⟨f, g⟩ := integral_0^1 f(x) g(x) dif x$
+  gives a genuine inner product for which @thm-cauchy-schwarz (and the Gram-Schmidt process in @ch-orthog) work word for word.
+  In the rest of Phase V we will stay concrete in $RR^n$, keeping this generalization in the back of our minds.
+]
+
 == Exercises
 
-#prob[
+#exer[
   In four-dimensional space $RR^4$, the vectors $⟨1,2,3,4⟩$
   and $⟨5,6,7,t⟩$ are perpendicular. Compute $t$.
 ] <exer-dot-perp4d>
 
-#prob[
+#exer[
   - Compute the vector projection of $⟨123,456,789⟩$ in the direction of $ee_1$.
   - Compute the scalar component and vector projection of $bf(v) = ⟨1,2,3⟩$
     along the direction of $bf(w) = ⟨-3000, -4000, 0⟩$.
 ] <exer-dot-proj>
 
-#prob[
+#exer[
   Let $bf(w) = ⟨3,4⟩$.
   Compute all unit vectors $bf(v)$ in $RR^2$ for which $bf(v) dot bf(w) = 3$.
 ] <exer-dot-reverse>
 
-#prob[
+#exer[
   Determine all possible values of $a x + b y + c z$
   over real numbers $a$, $b$, $c$, $x$, $y$, $z$
   satisfying $a^2 + b^2 + c^2 = 2$ and $x^2 + y^2 + z^2 = 5$.

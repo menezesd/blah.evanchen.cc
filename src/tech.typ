@@ -152,4 +152,15 @@ because it gives us results like @propn-50-off-basis that don't work otherwise.
   Thus, in contrast to the example for $RR[x]$, the $s_i$ do _not_ form a basis.
 ]
 
-#todo[maybe an exercise about some exotic vector space with + and dot defined weirdly]
+#exer[An exotic vector space][
+  Let $V = (0, oo)$ be the set of positive real numbers.
+  Instead of ordinary addition and multiplication, define a new "addition" $plus.o$
+  and "scaling" $dot.o$ on $V$ by
+  $ x plus.o y := x y #h(2em) "and" #h(2em) c dot.o x := x^c $
+  for all positive real numbers $x$ and $y$ and every real scalar $c$.
+
+  #set enum(numbering: "(a)")
+  + What is the "zero vector" of $V$, and what is the "additive inverse" of a vector $x$ in $V$?
+  + Verify all seven axioms (i)--(vii) in @sec-full-def-vspace to prove that $V$ is a real vector space.
+  + Determine $dim V$ and find a basis of $V$.
+]

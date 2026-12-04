@@ -59,9 +59,39 @@ and always get the same number no matter which one you pick.
 
 == Examples of determinant calculation
 
-#todo[$x+y+z=0$ plane]
+#example(title: [Cyclic shift on the plane $x + y + z = 0$])[
+  Let $V = {⟨x, y, z⟩ in RR^3 | x + y + z = 0}$ be our favorite two-dimensional subspace of $RR^3$,
+  and define the endomorphism $T : V -> V$ by cycling the coordinates:
+  $ T(⟨x, y, z⟩) := ⟨y, z, x⟩. $
+  (Notice that if $x + y + z = 0$, then $y + z + x = 0$, so $T$ maps $V$ back into $V$.)
 
-#todo[$PP_2 -> PP_2$ by $x |-> x+1$]
+  To compute $det T$, choose the basis $bf(v)_1 = ⟨1, 0, -1⟩$ and $bf(v)_2 = ⟨0, 1, -1⟩$ of $V$.
+  Applying $T$ to these two basis vectors gives
+  $ T(bf(v)_1) &= ⟨0, -1, 1⟩ = -bf(v)_2, \
+    T(bf(v)_2) &= ⟨1, -1, 0⟩ = bf(v)_1 - bf(v)_2. $
+  Therefore, on the one-dimensional space $Lam^2 V$ (with basis $bf(v)_1 and bf(v)_2$),
+  the induced map $Lam^2 T$ acts by
+  $ bf(v)_1 and bf(v)_2 stretch(|->)^(Lam^2 T) T(bf(v)_1) and T(bf(v)_2)
+    = (-bf(v)_2) and (bf(v)_1 - bf(v)_2)
+    = - bf(v)_2 and bf(v)_1
+    = bf(v)_1 and bf(v)_2. $
+  Thus $Lam^2 T$ is multiplication by $1$, so $det T = 1$.
+  (Geometrically, cycling the three coordinates rotates the plane $x + y + z = 0$ by $120 degree$,
+  a rotation that preserves signed area.)
+]
+
+#example(title: [The shift map $x |-> x + 1$ on $PP_2$])[
+  Define the endomorphism $S : PP_2 -> PP_2$ by $(S f)(x) = f(x + 1)$.
+  Using the basis $(1, x, x^2)$ of $PP_2$, we have
+  $ S(1) = 1, #h(1.5em) S(x) = x + 1, #h(1.5em) S(x^2) = x^2 + 2x + 1. $
+  Now apply $Lam^3 S$ to the basis element $1 and x and x^2$ of $Lam^3 PP_2$:
+  $ 1 and x and x^2 stretch(|->)^(Lam^3 S) 1 and (x + 1) and (x^2 + 2x + 1). $
+  Because $1 and 1 = 0$, the term $1$ inside $(x + 1)$ drops out, leaving $1 and x and (x^2 + 2x + 1)$.
+  Similarly, the terms $2x$ and $1$ inside $(x^2 + 2x + 1)$ repeat vectors already present and vanish,
+  leaving simply
+  $ 1 and (x + 1) and (x^2 + 2x + 1) = 1 and x and x^2. $
+  Hence $det S = 1$.
+]
 
 #example(title: [The determinant of a $2 times 2$ matrix])[
   For $V = RR^2$ with standard basis $bf(e)_1$ and $bf(e)_2$, let
@@ -179,4 +209,72 @@ we only care whether or not $det(M)$ happens to be zero.
 
 == $star.filled$ Example: Norms and Pell equations <sec-norms>
 
+Here is a number-theoretic application showing why @thm-det-mult and vector spaces over $QQ$
+earn their keep.
+Recall from Chapter 7 that
+$ V = QQ(sqrt(2)) := { a + b sqrt(2) | a, b in QQ } $
+is a two-dimensional $QQ$-vector space with basis $(1, sqrt(2))$.
+
+For every element $alpha = a + b sqrt(2)$ in $QQ(sqrt(2))$,
+multiplication by $alpha$ defines a $QQ$-linear endomorphism $M_alpha : V -> V$
+sending $z$ to $alpha z$.
+Let's compute its determinant in the basis $(1, sqrt(2))$:
+$ M_alpha (1) &= a dot 1 + b dot sqrt(2), \
+  M_alpha (sqrt(2)) &= 2b dot 1 + a dot sqrt(2). $
+In matrix form, $M_alpha = mat(a, 2b; b, a)$, so
+$ det(M_alpha) = a^2 - 2 b^2. $
+Number theorists call this number the *norm* of $alpha$, written $N(a + b sqrt(2)) := a^2 - 2 b^2$.
+
+Now notice that for all elements $alpha$ and $beta$ in $QQ(sqrt(2))$, multiplying first by $beta$ and then by $alpha$ is the same as multiplying by $alpha beta$:
+$ M_(alpha beta) = M_alpha compose M_beta. $
+With no algebraic bashing, taking determinants of both sides and invoking @thm-det-mult gives
+$ N(alpha beta) = det(M_(alpha beta)) = det(M_alpha) det(M_beta) = N(alpha) N(beta). $
+
+This identity generates infinitely many integer solutions to *Pell's equation* $x^2 - 2 y^2 = 1$.
+Spot one nontrivial solution by eye: $x = 3$ and $y = 2$, which satisfies $3^2 - 2 dot 2^2 = 1$,
+or equivalently $N(3 + 2 sqrt(2)) = 1$.
+Now raise $alpha = 3 + 2 sqrt(2)$ to each positive integer power $k$, writing
+$ (3 + 2 sqrt(2))^k = x_k + y_k sqrt(2) $
+for integers $x_k$ and $y_k$.
+By multiplicativity of the norm,
+$ x_k^2 - 2 y_k^2 = N(alpha^k) = N(alpha)^k = 1^k = 1. $
+For example:
+- For $k = 1$, the power $3 + 2 sqrt(2)$ gives $3^2 - 2 dot 2^2 = 1$;
+- For $k = 2$, the power $(3 + 2 sqrt(2))^2 = 17 + 12 sqrt(2)$ gives $17^2 - 2 dot 12^2 = 289 - 288 = 1$;
+- For $k = 3$, the power $(3 + 2 sqrt(2))^3 = 99 + 70 sqrt(2)$ gives $99^2 - 2 dot 70^2 = 9801 - 9800 = 1$.
+
+Thus @thm-det-mult hands us infinitely many integer solutions to $x^2 - 2 y^2 = 1$ for free.
+
 == Exercises
+
+#exer[
+  Let $V$ be an $n$-dimensional vector space and let $c$ be a real number.
+  Compute $det(c dot op("id")_V)$, where $c dot op("id")_V : V -> V$ scales every vector by $c$.
+]
+
+#exer[
+  Let $T : V -> V$ be an isomorphism of a finite-dimensional vector space $V$,
+  and let $T^(-1) : V -> V$ be its inverse map.
+  Use @thm-det-mult to prove that $det(T) != 0$ and $det(T^(-1)) = 1 slash det(T)$.
+]
+
+#exer[
+  Let $V$ be a nonzero finite-dimensional vector space, and suppose that an endomorphism $T : V -> V$
+  satisfies $T^k = 0$ for some positive integer $k$ (meaning that applying $T$ a total of $k$ times produces the zero map).
+  Prove that $det T = 0$.
+]
+
+#exer[
+  Compute $det T$ for each of the following endomorphisms without writing down a matrix:
+  #set enum(numbering: "(a)")
+  + The reflection $T : RR^2 -> RR^2$ across a line through the origin in $RR^2$.
+  + The map $T : PP_3 -> PP_3$ given by $(T f)(x) = f(2x + 1)$.
+  + The map $T : PP_2 -> PP_2$ given by $(T f)(x) = f(-x)$.
+]
+
+#exer[Complex numbers as $2 times 2$ matrices][
+  Regard $CC$ as a two-dimensional real vector space with basis $(1, i)$.
+  For each complex number $z = a + b i$ with real numbers $a$ and $b$, let $M_z : CC -> CC$ be multiplication by $z$.
+  Write the $2 times 2$ real matrix of $M_z$, compute $det(M_z)$,
+  and explain what @thm-det-mult says about $|z w|^2$ for two complex numbers $z$ and $w$.
+]

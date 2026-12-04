@@ -33,9 +33,36 @@ There are two important subspaces associated to $T$ we'll define now.
 
 #exer[Verify that these are indeed subspaces.]
 
-#todo[explain the name column space]
+Why is the image also called the *column space*?
+Suppose that $T : RR^n -> RR^m$ is encoded by an $m times n$ matrix $M$ with columns $bf(c)_1, ..., bf(c)_n$.
+Because $bf(c)_i = T(bf(e)_i)$ for each $i$, applying $T$ to an arbitrary input $bf(v) = ⟨x_1, ..., x_n⟩$ yields
+$ T(bf(v)) = x_1 T(bf(e)_1) + dots.c + x_n T(bf(e)_n) = x_1 bf(c)_1 + dots.c + x_n bf(c)_n. $
+Thus the set of all possible outputs of $T$ is precisely $op("span")(bf(c)_1, ..., bf(c)_n)$---the span of the _columns_ of $M$.
 
-#todo[write a LOT of examples]
+#example(title: [Examples of kernels and images])[
+  - *Projection onto the $x$-axis* ($P : RR^2 -> RR^2$ given by $P(⟨x, y⟩) = ⟨x, 0⟩$):
+    The vectors sent to $bf(0)$ are those with $x = 0$, so $ker P$ is the $y$-axis (dimension $1$).
+    The outputs are all vectors on the $x$-axis, so $op("im") P$ is the $x$-axis (dimension $1$).
+
+  - *Rotation by $30 degree$* ($R : RR^2 -> RR^2$):
+    Only $bf(0)$ rotates to $bf(0)$, so $ker R = {bf(0)}$ (dimension $0$).
+    For every vector $bf(w)$ in $RR^2$, rotating $bf(w)$ clockwise by $30 degree$ produces a vector $bf(v)$ with $R(bf(v)) = bf(w)$, so $op("im") R = RR^2$ (dimension $2$).
+
+  - *Zero map* ($Z : V -> W$ given by $Z(bf(v)) = bf(0)$):
+    Every vector goes to $bf(0)$, so $ker Z = V$ and $op("im") Z = {bf(0)}$.
+
+  - *Differentiation* ($D : PP_3 -> PP_2$ given by $D(f) = f'$):
+    A polynomial has zero derivative if and only if it is constant, so $ker D = RR$ (dimension $1$).
+    Every polynomial $a x^2 + b x + c$ in $PP_2$ has an antiderivative $(a slash 3) x^3 + (b slash 2) x^2 + c x$ in $PP_3$,
+    so $op("im") D = PP_2$ (dimension $3$).
+
+  - *A $2 times 3$ matrix:* Consider $M : RR^3 -> RR^2$ encoded by
+    $ M = mat(1, 2, 3; 2, 4, 6). $
+    The second and third columns, $⟨2, 4⟩$ and $⟨3, 6⟩$, are both multiples of the first column $⟨1, 2⟩$,
+    so $op("im") M = op("span")(⟨1, 2⟩)$ is a line in $RR^2$ (dimension $1$).
+    Meanwhile, the condition $M ⟨x, y, z⟩ = ⟨x + 2y + 3z, 2x + 4y + 6z⟩ = bf(0)$ holds if and only if $x + 2y + 3z = 0$,
+    so $ker M = {⟨x, y, z⟩ in RR^3 | x + 2y + 3z = 0}$ is a plane in $RR^3$ (dimension $2$).
+]
 
 Below, @thm-linear-map-basis gives a picture (@fig-linmap-basis )
 that shows how you can think about how this.
@@ -101,7 +128,20 @@ as the following corollary:
 ] <thm-rank-nullity>
 (Some other textbooks use the word _nullity_ to refer to $dim ker T$, but we won't do so.)
 
-#todo[examples]
+#example(title: [Checking rank-nullity on our earlier examples])[
+  Let's check @thm-rank-nullity across every example from the previous section:
+  #align(center, table(
+    columns: 5,
+    align: (left, center, center, center, center),
+    table.header([Map $T : V -> W$], [$dim V$], [$dim ker T$], [$rank(T)$], [$dim ker T + rank(T)$]),
+    [Projection onto the $x$-axis ($RR^2 -> RR^2$)], [$2$], [$1$], [$1$], [$1 + 1 = 2$],
+    [Rotation by $30 degree$ ($RR^2 -> RR^2$)], [$2$], [$0$], [$2$], [$0 + 2 = 2$],
+    [Zero map ($V -> W$, with $dim V = n$)], [$n$], [$n$], [$0$], [$n + 0 = n$],
+    [Differentiation ($PP_3 -> PP_2$)], [$4$], [$1$], [$3$], [$1 + 3 = 4$],
+    [Matrix $mat(1, 2, 3; 2, 4, 6)$ ($RR^3 -> RR^2$)], [$3$], [$2$], [$1$], [$2 + 1 = 3$],
+  ))
+  In every row, the dimensions of the kernel and the image sum to the dimension of the domain $V$.
+]
 
 == Full rank
 
@@ -154,7 +194,16 @@ What does this have to do with rank? Because of this:
   The third item follows by putting the other two together.
 ]
 
-#todo[examples]
+#example(title: [Injective, surjective, bijective, and neither])[
+  - *Injective, not surjective:* The inclusion $T : RR^2 -> RR^3$ given by $T(⟨x, y⟩) = ⟨x, y, 0⟩$
+    has $ker T = {bf(0)}$ and $rank(T) = 2 = dim RR^2 < dim RR^3$.
+  - *Surjective, not injective:* Differentiation $D : PP_3 -> PP_2$ has $rank(D) = 3 = dim PP_2 < dim PP_3$,
+    with $ker D = RR$ (all constant polynomials collapse to $0$).
+  - *Bijective (an isomorphism):* The shift map $S : PP_2 -> PP_2$ given by $(S f)(x) = f(x + 1)$
+    has the inverse $S^(-1)$ given by $(S^(-1) g)(x) = g(x - 1)$, so $ker S = {0}$ and $rank(S) = 3 = dim PP_2$.
+  - *Neither injective nor surjective:* The projection $P : RR^2 -> RR^2$ onto the $x$-axis
+    has $rank(P) = 1$, which is strictly less than $dim RR^2 = 2$ (for both the domain and the codomain).
+]
 
 == Example: Lagrange interpolation
 
@@ -177,7 +226,11 @@ Don't worry, it's related.
 When $n = 1$ for example, this loosely
 says there is a unique line joining two points.
 
-#todo[draw an illustration for $n = 2$]
+#figure(
+  image("/figures/lagrange-n2.svg", width: auto),
+  caption: [For $n = 2$, three points with distinct $x$-coordinates determine a unique polynomial
+    $P$ in $PP_2$ passing through them (here $P(x) = x^2 - 2x + 2$ passes through $(0, 2)$, $(1, 1)$, and $(3, 5)$).],
+) <fig-lagrange-n2>
 
 #proof[
   Consider the linear map

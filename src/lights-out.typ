@@ -265,7 +265,66 @@ and then we're done.
 
 == How to beat the 1995 video game
 
-#todo[write this]
+The original Tiger Electronics _Lights Out_ handheld uses a $5 times 5$ board,
+where the ambient space is $FF_2^(25)$.
+Unlike on the $3 times 3$ board, the $25$ move vectors on the $5 times 5$ board are _not_ linearly independent:
+their span has dimension $23$ rather than $25$.
+Thus by @thm-lights-num-solvable and @thm-lights-num-solutions,
+only $2^(23)$ of the $2^(25)$ boards (exactly one quarter) are solvable,
+and every solvable puzzle has $2^(25 - 23) = 4$ distinct solutions.
+
+Still, if someone hands you a solvable $5 times 5$ puzzle,
+you do not need a computer to solve it.
+The standard human algorithm is called *chasing the lights*.
+
+#recipe(title: [Chasing the lights on a solvable $5 times 5$ board])[
+  1. *First chase:* Work row by row for $r = 1, 2, 3, 4$.
+     Whenever a cell in row $r$ is lit, press the cell directly beneath it in row $r + 1$.
+     Because pressing a cell in row $r + 1$ affects no row above row $r$,
+     each step clears row $r$ without disturbing earlier rows.
+     When you finish row $4$, the first four rows are completely dark,
+     and only the bottom row (row $5$) can still have lit cells.
+
+  2. *Top-row lookup:* Write the bottom row as a five-bit pattern (`1` for lit, `0` for dark).
+     If the bottom row is already all off (`00000`), then you have won.
+     Otherwise, look up this five-bit pattern in the table below
+     and press the indicated cells in the _top_ row (row $1$).
+     (If the pattern is not listed, then the starting puzzle is unsolvable.)
+
+  3. *Second chase:* Chase the lights from row $1$ down to row $4$ one more time.
+     Every cell on the board is guaranteed to turn off.
+]
+
+#align(center, table(
+  columns: 2,
+  align: center,
+  table.header([Bottom row after first chase], [Cells to press in top row]),
+  [`00111`], [`00010` (cell 4)],
+  [`01010`], [`01001` (cells 2 and 5)],
+  [`01101`], [`10000` (cell 1)],
+  [`10001`], [`00011` (cells 4 and 5)],
+  [`10110`], [`00001` (cell 5)],
+  [`11011`], [`00100` (cell 3)],
+  [`11100`], [`01000` (cell 2)],
+))
+
+Why does this algorithm work?
+Notice that pressing a top-row pattern and chasing it down to row $5$ is a deterministic sequence of legal moves
+whose net effect leaves rows $1$ through $4$ dark and changes only row $5$.
+Since we are working over $FF_2$, pressing the top-row pattern from the table and chasing again
+adds the _exact same_ bottom-row pattern modulo $2$, cancelling the remaining lights to `00000`.
+
+Moreover, there are only seven nonzero bottom rows in the table; together with `00000`,
+they form a three-dimensional subspace of $FF_2^5$ (only $2^3 = 8$ of the $32$ possible bottom rows).
+What happens to the other $2^5 - 2^3 = 24$ top-row choices?
+Pressing the top-row pattern `01110` or `10101` (or their sum `11011`) and chasing down
+produces the all-off bottom row `00000`, and adding these patterns to the top row of each table entry
+produces the same bottom row (so four top-row choices map to each reachable bottom row).
+Move sequences that leave the entire board unchanged are called *quiet patterns*;
+including the empty move, there are four of them, and adding each of the four quiet patterns in turn to a solution
+produces the four distinct solutions of every solvable $5 times 5$ puzzle.
+Conversely, if your first chase ends on one of the $24$ bottom rows missing from the table,
+then the starting puzzle was unsolvable.
 
 == Exercises
 

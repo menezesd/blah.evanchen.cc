@@ -202,7 +202,14 @@ This book is divided into five phases.
   From our definition, the formula for a determinant,
   and properties like $det(S T) = det(S) det(T)$, will appear for free.
 
-- #todo[still deciding how to structure III and IV]
+- In Phase III, we study systems of linear equations.
+  The theory is basis-free, but once you pick bases to work in coordinates,
+  Gaussian elimination and echelon form give concrete algorithms for computing the abstract concepts of Phase II
+  (kernels, images, rank, and inverses) by hand.
+
+- In Phase IV, we study _eigenvalues_, _eigenvectors_, and the _Jordan canonical form_.
+  The guiding question is how to pick a clever basis for a single vector space
+  so that the matrix of a linear map from that space to itself is as close to diagonal as possible.
 
 - In Phase V, we finally introduce the dot product.
   The dot product usually happens earlier in other treatments (as early as Lesson 1),
@@ -248,8 +255,19 @@ For the zero vector, we use the notation $bf(0)$.
 
 === Set theory notation
 
-#todo[Explain $in$]
-#todo[Explain set builder notation]
+We write $x in S$ to mean "$x$ is an element of the set $S$" (read aloud as "$x$ is in $S$"),
+and $x in.not S$ to mean "$x$ is not in $S$".
+For example, $3 in RR$ and $⟨1, 2⟩ in RR^2$, while $sqrt(-1) in.not RR$.
+For sets $A$ and $B$, we also write $A subset.eq B$ to mean that every element of $A$ is in $B$ (that is, $A$ is a subset of $B$).
+
+To describe a set by giving a rule rather than by listing all its elements, we use *set-builder notation*,
+which takes the form
+$ { "expression" | "condition" }. $
+Read the vertical bar $|$ as "such that".
+For example, the plane of real triples summing to zero is written
+$ { ⟨x, y, z⟩ in RR^3 | x + y + z = 0 }, $
+meaning "the set of all vectors $⟨x, y, z⟩$ in $RR^3$ such that $x + y + z = 0$".
+Similarly, ${ 2k | k in ZZ }$ denotes the set of all even integers.
 
 === Polynomials
 

@@ -229,7 +229,26 @@ To reiterate, you should internalize this as:
   #math.underbrace([at least one way], [spanning]) +
   #math.underbrace([at most one way], [linearly independent])
 ]
-#todo[write proof]
+#proof[of @propn-basis-iff][
+  First, suppose that $bf(v)_1$, ..., $bf(v)_n$ form a basis of $V$.
+  By definition, every vector in $V$ can be written as a linear combination of $bf(v)_1$, ..., $bf(v)_n$
+  in exactly one way (hence in at least one way), so these vectors are spanning.
+  Moreover, the zero vector $bf(0)$ already has the trivial representation
+  $bf(0) = 0 dot bf(v)_1 + dots.c + 0 dot bf(v)_n$.
+  Because $bf(0)$ has _only one_ representation, no nontrivial linear combination can equal $bf(0)$,
+  so these vectors are linearly independent.
+
+  Conversely, suppose that $bf(v)_1$, ..., $bf(v)_n$ are both spanning and linearly independent.
+  Take a vector $bf(v)$ in $V$.
+  Because these vectors are spanning, we can write $bf(v)$ as a linear combination in at least one way.
+  To prove uniqueness, suppose that $bf(v)$ has two representations:
+  $ bf(v) = a_1 bf(v)_1 + dots.c + a_n bf(v)_n = b_1 bf(v)_1 + dots.c + b_n bf(v)_n. $
+  Subtracting the two expressions yields
+  $ (a_1 - b_1) bf(v)_1 + dots.c + (a_n - b_n) bf(v)_n = bf(0). $
+  Because $bf(v)_1$, ..., $bf(v)_n$ are linearly independent, every coefficient must vanish:
+  $a_i - b_i = 0$, so $a_i = b_i$ for each index $i = 1, ..., n$.
+  Therefore the representation of $bf(v)$ is unique, and $bf(v)_1$, ..., $bf(v)_n$ form a basis.
+]
 
 == The many possible bases of each vector space
 
@@ -324,9 +343,26 @@ That means spanning sets are always at least as large as linearly independent se
 ]
 
 Here are some specific exercises/examples that can help you digest the above proof.
-#todo[
-  Design an example of the exchange lemma for $n=3$ and $m=2$, in $RR^3$.
-  Cherry-pick the numbers so that there's only one way to do it.
+#example(title: [Watching the exchange lemma in action in $RR^3$])[
+  Take $n = 3$ and $m = 2$ in $RR^3$, with the spanning set
+  $ bf(v)_1 = vec(1, 0, 0), #h(1.5em) bf(v)_2 = vec(1, 1, 0), #h(1.5em) bf(v)_3 = vec(1, 1, 1) $
+  and the linearly independent set
+  $ bf(w)_1 = vec(2, 2, 2), #h(1.5em) bf(w)_2 = vec(5, 5, 2). $
+  Start with $A_0 = {bf(v)_1, bf(v)_2, bf(v)_3}$.
+
+  - *Step 1 (insert $bf(w)_1$):* Writing $bf(w)_1$ as a linear combination of the vectors in $A_0$ gives
+    $ bf(w)_1 = 0 dot bf(v)_1 + 0 dot bf(v)_2 + 2 dot bf(v)_3. $
+    The only nonzero coefficient sits on $bf(v)_3$, so we have no choice:
+    we must evict $bf(v)_3$, obtaining $A_1 = {bf(v)_1, bf(v)_2, bf(w)_1}$.
+    Because $bf(v)_3 = (1 slash 2) bf(w)_1$, every linear combination of the vectors in $A_0$ can still be built from $A_1$.
+
+  - *Step 2 (insert $bf(w)_2$):* Writing $bf(w)_2$ as a linear combination of the vectors in $A_1$ gives
+    $ bf(w)_2 = 0 dot bf(v)_1 + 3 dot bf(v)_2 + 1 dot bf(w)_1. $
+    We are not allowed to evict $bf(w)_1$ (we must keep the vectors we have already inserted).
+    Among the remaining original vectors $bf(v)_1$ and $bf(v)_2$, only $bf(v)_2$ has a nonzero coefficient,
+    so we are forced to evict $bf(v)_2$.
+    This swap produces the final spanning set $A_2 = {bf(v)_1, bf(w)_2, bf(w)_1}$,
+    since $bf(v)_2 = (1 slash 3) bf(w)_2 - (1 slash 3) bf(w)_1$.
 ]
 
 From this we can conclude:
@@ -391,7 +427,32 @@ you only have to prove one of the two requirements in @propn-basis-iff.
   - If $bf(v)_1$, ..., $bf(v)_n$ are linearly independent, they form a basis.
 ] <propn-50-off-basis>
 
-#todo[Write proof]
+#proof[of @propn-50-off-basis][
+  Because $dim V = n$, the space $V$ has some basis $bf(u)_1$, ..., $bf(u)_n$,
+  which is both spanning and linearly independent.
+
+  - Suppose first that $bf(v)_1$, ..., $bf(v)_n$ span $V$.
+    We must check that they are linearly independent.
+    If there were a nontrivial linear relation $c_1 bf(v)_1 + dots.c + c_n bf(v)_n = bf(0)$,
+    then some coefficient $c_k$ would be nonzero,
+    allowing us to express $bf(v)_k$ as a linear combination of the other $n - 1$ vectors.
+    Deleting $bf(v)_k$ would leave a spanning set of $n - 1$ vectors.
+    Applying @thm-steinitz to this spanning set and the linearly independent set ${bf(u)_1, ..., bf(u)_n}$
+    would give $n - 1 >= n$, which is impossible.
+    Hence $bf(v)_1$, ..., $bf(v)_n$ are linearly independent, so by @propn-basis-iff they form a basis.
+
+  - Suppose instead that $bf(v)_1$, ..., $bf(v)_n$ are linearly independent.
+    We must check that they span $V$.
+    If some vector $bf(w)$ in $V$ were not a linear combination of $bf(v)_1$, ..., $bf(v)_n$,
+    then the larger set ${bf(v)_1, ..., bf(v)_n, bf(w)}$ would still be linearly independent:
+    in a relation $c_1 bf(v)_1 + dots.c + c_n bf(v)_n + d bf(w) = bf(0)$,
+    the scalar $d$ must be $0$ (otherwise we could solve for $bf(w)$ in terms of the $bf(v)_i$),
+    and then $c_1 = dots.c = c_n = 0$ by linear independence of the $bf(v)_i$.
+    Applying @thm-steinitz to this linearly independent set of $n + 1$ vectors
+    and the spanning set ${bf(u)_1, ..., bf(u)_n}$ of $n$ vectors
+    would give $n >= n + 1$, which is impossible.
+    Hence $bf(v)_1$, ..., $bf(v)_n$ span $V$, so by @propn-basis-iff they form a basis.
+]
 
 This makes @exer-R2-abcd much easier.
 
@@ -423,7 +484,19 @@ Here's some practice with the plane $x+y+z=0$ from before:
 
 == Recap
 
-#todo[write a recap]
+Here is the core vocabulary introduced in this chapter:
+
+- A *vector space* $V$ is a set closed under vector addition and scaling by real numbers
+  (for example, coordinate space $RR^n$, polynomial space $PP_n$, or the plane $x + y + z = 0$ in $RR^3$).
+- A *basis* of $V$ is a finite set of vectors in $V$ such that every vector in $V$
+  is a linear combination of them in _exactly one way_.
+  Equivalently (@propn-basis-iff), the vectors are both *spanning* (at least one way)
+  and *linearly independent* (at most one way).
+- By the *Steinitz exchange lemma* (@thm-steinitz), every spanning set is at least as large as
+  every linearly independent set.
+  Consequently, by @thm-dimension, every basis of $V$ has the same size, which we call the *dimension* $dim V$.
+- Once you know that $dim V = n$, the 50%-off proposition (@propn-50-off-basis) says that
+  $n$ vectors in $V$ form a basis as soon as they are _either_ spanning _or_ linearly independent.
 
 == Exercises
 
