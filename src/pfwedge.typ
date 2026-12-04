@@ -21,7 +21,7 @@ The hard part is figuring out how to define that dot product.
 #defn[
   We define the dot product on $Lam^2 V$ by the formula
   $ (bf(v)_1 and bf(v)_2) dot (bf(w)_1 and bf(w)_2)
-    = (bf(v)_1 dot bf(w)_1) (bf(v)_2 dot bf(w)_2) - (bf(v)_2 dot bf(w)_1) (bf(v)_2 dot bf(w)_1). $
+    = (bf(v)_1 dot bf(w)_1) (bf(v)_2 dot bf(w)_2) - (bf(v)_1 dot bf(w)_2) (bf(v)_2 dot bf(w)_1). $
 ] <def-wedge-dot-2>
 
 ... Huh? Where does this come from?
@@ -37,7 +37,7 @@ as in @def-wedge-dot-2, pretending that we pulled the formula out of thin air,
 even though it's because we secretly know the Leibniz formula already.
 
 Because our definition of $Lam^2 V$ involves decreeing lots of things like $bf(v) and bf(v) = 0$
-or $(bf(v)_1 + bf(v)_2) and bf(w) = bf(v)_1 and bf(w) and bf(v)_2 and bf(w)$,
+or $(bf(v)_1 + bf(v)_2) and bf(w) = bf(v)_1 and bf(w) + bf(v)_2 and bf(w)$,
 we need to verify a _lot_ of things to make sure that @def-wedge-dot-2 both makes sense
 and also satisfies the axioms for inner product space.
 #todo[did we decide if we are going to do inner product space here?]
@@ -59,8 +59,8 @@ In the case of general $k$, the analog of @def-wedge-dot-2 is:
 #defn[
   We define the dot product on $Lam^k V$ by the formula
   $ (bf(v)_1 and ... and bf(v)_k) dot (bf(w)_1 and ... and bf(w)_k)
-    = sum_(pi) product_(i=1)^k (bf(v)_i dot bf(w)_(pi(i))) $
-  where the sum is over all permutations $pi : {1,...,k} -> {1,...,k}$.
+    = sum_(pi) op("sgn")(pi) product_(i=1)^k (bf(v)_i dot bf(w)_(pi(i))) $
+  where the sum is over all permutations $pi : {1,...,k} -> {1,...,k}$ and $op("sgn")(pi) in {+1, -1}$ is the sign of $pi$.
 ] <def-wedge-dot-k>
 This is the Leibniz formula for determinant on the matrix
 whose $(i,j)$th entry is $bf(v)_i dot bf(w)_j$, but again,
