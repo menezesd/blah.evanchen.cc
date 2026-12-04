@@ -182,7 +182,7 @@ We won't do so; our vector spaces will be abstract from the beginning.
 
 This book is divided into five phases.
 
-- Phase I and II introduces the concept of a _vector space_ and a _linear map_, respectively.
+- Phases I and II introduce the concepts of a _vector space_ and a _linear map_, respectively.
   The highlights of each part are showing:
 
   - What a basis of a vector space is, leading us to the concept of dimension.
@@ -225,7 +225,7 @@ For variable names:
 
 === Notations
 
-The sets $RR$, $QQ$, $CC$ denotes the set of real numbers, rational numbers, and complex numbers.
+The sets $RR$, $QQ$, $CC$ denote the sets of real numbers, rational numbers, and complex numbers, respectively.
 
 The symbol $:=$, borrowed from computer science, means "is defined as".
 

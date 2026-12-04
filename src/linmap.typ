@@ -28,8 +28,8 @@ Let's start with some examples in $RR^2$.
 
   - The constant function where $bf(v) |-> bf(0)$.
   - Projection onto the $x$-axis: $⟨x,y⟩ |-> ⟨x,0⟩$.
-  - Rotation by an angle.
-  - Reflection across a line.
+  - Rotation by an angle around the origin.
+  - Reflection across a line through the origin.
   - Projection onto the line $y = x$.
   - The formula
     $ vec(x,y) |-> vec(x+2y,3x+4y) $
@@ -46,7 +46,7 @@ Here are some more general ones:
   - $PP_2 -> RR$ by $a x^2 + b x + c |-> 9a + 3b + c$, that is, "evaluation at $3$".
 ]
 #exer[
-  Show that if $T : V |-> W$ is a linear map then $T(bf(0)) = bf(0)$ in any linear transformation.
+  Show that if $T : V -> W$ is a linear map then $T(bf(0)) = bf(0)$.
 ]
 
 *More broadly, pretty much every operator you'll meet in this book is linear.*
@@ -91,7 +91,7 @@ you should understand the following important statement that we'll use over and 
 
 #idea[
   Let $T : RR^n -> RR^m$ be a linear transformation.
-  If you know the outputs $T$ on a basis,
+  If you know the outputs of $T$ on a basis,
   then you can deduce the value of $T$ at any other input.
 ]
 

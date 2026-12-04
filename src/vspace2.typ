@@ -29,7 +29,7 @@ everything we did before carries over with no change.
   - *Addition axiom*:
     If $bf(v)$ and $bf(w)$ are in $V$, so is $bf(v) + bf(w)$.
   - *Scaling axiom*:
-    If $bf(v)$ is in $V$ and $c in CC$, then $z dot bf(v)$ is in $V$.
+    If $bf(v)$ is in $V$ and $c in CC$, then $c dot bf(v)$ is in $V$.
 ]
 
 That's all. End of story.
@@ -59,7 +59,7 @@ The general answer you'll get from a mathematician is this:
     The issue is the lack of division: if you divide $1$ by $2$, you get the non-integer $1/2$.
 
     If you trace your finger through the proofs in the previous chapters
-    trying to replace $ZZ$ with $RR$,
+    trying to replace $RR$ with $ZZ$,
     you'll find places where the lack of division will break the proof of the theorem.
     For example, the proof of the Steinitz exchange lemma (@thm-steinitz) has fractions in it,
     and the lemma is just false with $ZZ$ instead of $RR$.
@@ -67,7 +67,7 @@ The general answer you'll get from a mathematician is this:
   - However, $QQ$, the _rational numbers_, do form a field.
 ]
 
-Like before, the formal form definition is a list of axioms;
+Like before, the formal definition is a list of axioms;
 see #link("https://en.wikipedia.org/wiki/Field_(mathematics)")[Wikipedia] for more on that.
 If you are a fan of Ed Sheeran, this definition is easy to remember
 from the artwork of his math tour (if you're willing to ignore the $=$ sign,
@@ -75,7 +75,7 @@ which isn't an operation).
 
 #figure(
   image("/media/ed-sheeran-math-tour.jpg", width: auto),
-  caption: [The operations in the definition of a field. Adopted from Ed Sheeran's tour art.],
+  caption: [The operations in the definition of a field. Adapted from Ed Sheeran's tour art.],
 ) <fig-ed-sheeran-math-tour>
 
 
@@ -110,7 +110,7 @@ But unless you went to a fairly good school or dabbled in computer science,
 you might not have seen $FF_2$ before.
 What kind of numbers are in $FF_2$?
 
-Unlike, $QQ$, $RR$, or $CC$, which are all infinite:
+Unlike $QQ$, $RR$, or $CC$, which are all infinite:
 #idea[
   $FF_2$ has only two "numbers": they are `even` and `odd`,
   which we abbreviate as $0$ and $1$.
@@ -152,7 +152,7 @@ actually have finitely many _vectors_ in them,
 so we can actually write these more concretely.
 
 #propn[
-  Let $V$ be a $n$-dimensional $FF_2$-vector space.
+  Let $V$ be an $n$-dimensional $FF_2$-vector space.
   Then $V$ has $2^n$ vectors.
 ] <prop-2-to-the-dim>
 #exer[

@@ -12,8 +12,8 @@ and try to prove $Lam^k V$ is $binom(n,k)$-dimensional.
 Let's do the case $k = 2$ first to start.
 We saw in Phase V that one way we can show things are linearly independent
 is by showing they are _orthonormal_ to each other.
-So the basic idea is that we want to _define_ a dot product on $Lam^k V$,
-such that $bf(e)_i and bf(e)_j$ are all orthonormal to each other.
+So the basic idea is that we want to _define_ a dot product on $Lam^2 V$,
+such that $bf(e)_i and bf(e)_j$ (for $i < j$) are all orthonormal to each other.
 That means they're linearly independent,
 and since it's clear that they are spanning, they'll be a basis.
 
@@ -31,7 +31,7 @@ but to use this would be cheating,
 because our definition of the determinant _relies_ on @thm-wedge-basis
 and thus using $det$ at this point would be circular reasoning.
 
-However, there's nothing wrong with using the _predicted formula_ to define the determinant.
+However, there's nothing wrong with using the _predicted formula_ to define the dot product.
 So that's what we're going to do: define the dot product for $Lam^2 RR^n$
 as in @def-wedge-dot-2, pretending that we pulled the formula out of thin air,
 even though it's because we secretly know the Leibniz formula already.
@@ -47,7 +47,7 @@ and you smash the algebra through to make sure it actually checks out, which it 
 
 Once you manage to convince yourself that @def-wedge-dot-2 indeed holds, then:
 #exer[
-  Show that $bf(e)_i and bf(e)_j$ do form an orthonormal basis
+  Show that $bf(e)_i and bf(e)_j$ (for $i < j$) do form an orthonormal basis
   of $Lam^2 V$ under @def-wedge-dot-2.
 ]
 
@@ -69,4 +69,4 @@ That's why @def-wedge-dot-k is also officially given as "formula pulled out of t
 even though secretly we know exactly where the formula is going to come from.
 
 One then has to mess with the formulas for a while and again prove @def-wedge-dot-k
-makes sense as satisfies the axioms for inner product.
+makes sense and satisfies the axioms for inner product.

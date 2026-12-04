@@ -49,7 +49,7 @@ This is no loss of generality:
   Let $V subset.eq RR^n$ be a subspace.
   Then it has an orthonormal basis.
 ] <thm-gram-schmidt>
-#proof[Sketch of proof][
+#proof(supplement: [Sketch of proof])[
   One constructs the orthonormal basis explicitly from any basis
   $bf(v)_1$, ..., $bf(v)_m$ of $V$.
   Define $op("proj")_(bf(u)) (bf(w)) = (bf(w) dot bf(u)) / (bf(u) dot bf(u)) bf(u)$.
@@ -61,7 +61,8 @@ This is no loss of generality:
     &dots.v \
     bf(u)_m &= bf(v)_m - op("proj")_(bf(u)_1)(bf(v)_m) - dots.c - op("proj")_(bf(u)_(m-1))(bf(v)_m).
   $
-  One can show the $bf(u)_i$ are pairwise orthogonal and not zero.
+  One can show the $bf(u)_i$ are pairwise orthogonal and not zero;
+  normalizing each to $bf(u)_i / |bf(u)_i|$ yields an orthonormal basis of $V$.
 ]
 Thus, we can generally assume our bases are orthonormal.
 

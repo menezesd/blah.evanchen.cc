@@ -20,14 +20,14 @@ then you can extend it to an endomorphism on the $k$-wedge product (for any $k$)
 #defn[
   Let $T : V -> V$ be an endomorphism, and $k >= 1$ an integer.
   Then we define a map $Lam^k T : Lam^k V -> Lam^k V$ by
-  $ bf(v)_1 and bf(v)_2 and dots.c and bf(v)_m
-    |-> T(bf(v)_1) and T(bf(v)_2) and dots.c and T(bf(v)_m) $
+  $ bf(v)_1 and bf(v)_2 and dots.c and bf(v)_k
+    |-> T(bf(v)_1) and T(bf(v)_2) and dots.c and T(bf(v)_k). $
 ]
 It is not difficult to check, using the axioms, that this is indeed a well-defined linear map.
 
 #example(title: [Example of $Lam^2 T$ for $T : RR^4 -> RR^4$])[
   Let $T : RR^4 -> RR^4$ be the endomorphism defined by
-  let $T(bf(e)_1) = bf(e)_2$, $T(bf(e)_2) = 2 bf(e)_3$, $T(bf(e)_3) = bf(e)_3$ and $T(bf(e)_4) = 2 bf(e)_2 + bf(e)_3$.
+  $T(bf(e)_1) = bf(e)_2$, $T(bf(e)_2) = 2 bf(e)_3$, $T(bf(e)_3) = bf(e)_3$ and $T(bf(e)_4) = 2 bf(e)_2 + bf(e)_3$.
   Then, for example, $Lam^2 T$ would send
   $
     (bf(e)_1 and bf(e)_2) + (bf(e)_3 and bf(e)_4)
@@ -91,8 +91,8 @@ and always get the same number no matter which one you pick.
 
 == The determinant is multiplicative
 
-In school, you might have learned that if $M$ and $N$ are $n times n$ square matrices
-dimension then $det(M N) = det(M) det(N)$.
+In school, you might have learned that if $M$ and $N$ are $n times n$ square matrices,
+then $det(M N) = det(M) det(N)$.
 This is so mysterious from the matrix-based formulas for determinant
 ($a d - b c$ and @exer-3x3-bash) that it makes a good busy-work punishment
 for students in detention.
@@ -123,8 +123,8 @@ So the proof will only take a few lines.
 
   However, $Lam^n V$ is a one-dimensional space.
   On the left-hand side $Lam^n (S compose T)$ is multiplication by $det(S compose T)$.
-  On the right-hand side the map is multiplication by $det(S)$ followed
-  by multiplication by $det(T)$.
+  On the right-hand side the map is multiplication by $det(T)$ followed
+  by multiplication by $det(S)$.
   For these maps to be the same, it follows $det(S compose T) = det(S) det(T)$.
 ]
 

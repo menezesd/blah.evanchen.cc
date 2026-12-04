@@ -14,7 +14,7 @@ but _automorphism_ is another word that is often used in other places.
 In this book the most important things you'll learn about endomorphisms are:
 
 - How to define the *determinant* in theory, covered in @ch-dets.
-  In particular, $T$ is an automorphism if $det(T) != 0$
+  In particular, $T$ is an automorphism if and only if $det(T) != 0$.
 - How to actually compute the determinant in practice, covered in @ch-compdet.
 - How to define the *trace*, covered in @ch-trace.
 - Eigenvalues and eigenvectors, and the Jordan form, in Phase IV.
