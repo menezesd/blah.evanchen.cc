@@ -16,7 +16,7 @@ A _matrix_ is a way of _encoding_ the _outputs_ of $T$ as follows:
 #defn[Matrix encoding for $T : RR^n -> RR^m$][
   Suppose we have a linear map $T : RR^n -> RR^m$.
   The matrix encoding for $T$ is the array obtained
-  by *writing the outputs* of $T(bf(e)_1)$, ..., $T(bf(e)_n)$ as a list of *column vectors*.
+  by *writing the outputs* $T(bf(e)_1)$, ..., $T(bf(e)_n)$ as a list of *column vectors*.
   That is:
 
   1. Compute $T(bf(e)_1)$ through $T(bf(e)_n)$ and write them as column vectors.
@@ -309,7 +309,7 @@ Then we can write a matrix in the obvious way:
   Let $T : V -> W$ be a linear map of vector spaces.
   Consider a basis $bf(v)_1$, ..., $bf(v)_n$ of $V$
   and a basis $bf(w)_1$, ..., $bf(w)_m$ of $W$.
-  The matrix encoding of $T$ with respect to $(bf(v)_i)$ and $(bf(w)_i)$
+  The matrix encoding of $T$ with respect to $(bf(v)_i)$ and $(bf(w)_j)$
   is the $m times n$ array $M$ defined by writing
   $
     M = underbrace(
@@ -321,8 +321,8 @@ Then we can write a matrix in the obvious way:
       n "columns"
     ) lr(}, size:#4em) script(m "rows").
   $
-  Here the $i$th column is the $m$ coefficients of $T(bf(v)_i)$
-  expressed in the basis $(bf(w)_i)$, from top to bottom.
+  Here the $i$th column consists of the $m$ coefficients of $T(bf(v)_i)$
+  expressed in the basis $(bf(w)_j)$, from top to bottom.
 ]
 
 We can rewrite this definition more explicitly as follows.
@@ -369,7 +369,7 @@ we first pick a basis for each space and then treat $V$ and $W$ like we did $RR^
 ] <exer-matrix-rotrefl>
 
 #exer[Multiplication by $sqrt(5)$][
-  Let $V = QQ[sqrt(5)] = {a + b sqrt(5)}$
+  Let $V = QQ[sqrt(5)] = {a + b sqrt(5) | a, b in QQ}$
   be a two-dimensional $QQ$-vector space,
   and fix the basis ${1, sqrt(5)}$ for it.
   Write down the $2 times 2$ matrix with rational coefficients

@@ -8,7 +8,7 @@ _you probably already know how to do this_.
 #todo[i think there should be some meme here about like "you've always known the truth"]
 
 For this chapter, we are intentionally _not_ going to use any of the notation
-we have seen in Phase I and II --- so no vector spaces or linear maps yet.
+we have seen in Phases I and II --- so no vector spaces or linear maps yet.
 Just good old-fashioned systems of linear equations.
 So in principle, this entire chapter could be taught in a high school algebra class.
 Please enjoy this chapter as a nice break from all the linear algebra you've been learning.
@@ -81,7 +81,7 @@ we have an explicit formula that tells you the unique $(x,y)$ that goes with the
 It's hard to say we could be more "simplified" than that.
 
 If you prefer ordered tuples, we could say that the set of solutions is given by exactly
-$ (x,y,z,w) = (-5z-12w-11, 1/2z+2w+12, z, w) $
+$ (x,y,z,w) = (-5z-12w-11, 1/2 z+2w+12, z, w) $
 for any choice of $z$ and $w$.
 
 Now, of course, this is not the _only_ way to get something that is arguably simplest form.

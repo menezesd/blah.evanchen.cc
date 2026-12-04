@@ -86,7 +86,7 @@ where the numbers have been chosen randomly#footnote[Just kidding they're actual
 )
 
 If you follow what you learned in high school algebra
-(or just ask a computer) it can tell you the answers.
+(or just ask a computer), you can find the answers.
 However, even before reaching for paper and pencil,
 you may already know what you _expect_ to happen:
 
@@ -148,7 +148,7 @@ and any object that passes the wishlist is covered by the definition.#footnote[I
   you've written code before,
   one possible analogy is "mathematical #link("https://en.wikipedia.org/wiki/API")[API]".
   For example, suppose I run an online school,
-  and I'm using #link("https://docs.stripe.com/api")[Stripe API] to handle credit card payments.
+  and I'm using the #link("https://docs.stripe.com/api")[Stripe API] to handle credit card payments.
   Stripe's documentation makes me some promises like,
   when I call `redirectToCheckout` in this way, this will happen.
   Importantly, I never know nor care how Stripe's server is written.
@@ -225,7 +225,7 @@ For variable names:
 
 === Notations
 
-The sets $RR$, $QQ$, $CC$ denote the sets of real numbers, rational numbers, and complex numbers, respectively.
+The symbols $RR$, $QQ$, $CC$ denote the sets of real numbers, rational numbers, and complex numbers, respectively.
 
 The symbol $:=$, borrowed from computer science, means "is defined as".
 

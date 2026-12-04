@@ -21,7 +21,7 @@ I say this is a white lie because I haven't actually defined "addition"
 $bf(v)+bf(w)$ or "scaling" yet.
 I will do this in @sec-full-def-vspace (and you may skip ahead to there if you like).
 However, practically speaking in every example of a vector space we encounter,
-it will be obvious what addition or scaling are intended to be.
+it will be obvious what addition and scaling are intended to be.
 
 #warning(title: [Warning: Multiplication of vectors is banned until Phase V])[
   In contrast, we do _not_ talk about multiplying two vectors yet.
@@ -148,7 +148,7 @@ And we can quickly write a definition that makes this precise.
 
 #defn[Linear combination][
   Suppose $S = {bf(v)_1, ..., bf(v)_n}$ is a finite set of vectors.
-  A *linear combination* of some vectors is a sum of the form
+  A *linear combination* of $S$ is a sum of the form
   $ r_1 bf(v)_1 + dots.c + r_n bf(v)_n, $
   where $r_1, ..., r_n in RR$.
   The linear combination is called *trivial*
@@ -164,7 +164,7 @@ We defer that discussion to @sec-inf-lincomb.
 #defn[Basis][
   A *basis* for a vector space $V$ is a set of elements
   $bf(v)_1$, ..., $bf(v)_n$ such that
-  every element of $V$ is a linear combination of $bf(v)_i$ in _exactly one way_.
+  every element of $V$ is a linear combination of the $bf(v)_i$ in _exactly one way_.
 ]
 
 Let's give a few examples.
@@ -337,7 +337,7 @@ From this we can conclude:
 ] <thm-dimension>
 #proof[
   If $bf(w)_1$, ..., $bf(w)_m$ is another basis,
-  then apply Steinitz exchange lemma twice
+  then apply the Steinitz exchange lemma twice
   (flipping the roles the second time around) to get both $m >= n$ and $n >= m$.
   It follows that $n = m$.
 ]

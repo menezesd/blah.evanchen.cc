@@ -92,7 +92,7 @@ You can try one yourself now:
 
 #rmk[Anticommutativity actually follows from $bf(v) and bf(v) = 0$][
   Actually, if you read a normal textbook, instead of the anticommutative axiom,
-  they use $ bf(v) and bf(v) = 0 $ as the given instead.
+  they use $ bf(v) and bf(v) = 0 $ as the given.
   The reason this is enough is because you can _deduce_ the anticommutative axiom
   from three applications of this rule:
   $ 0 &= (bf(v) + bf(w)) and (bf(v) + bf(w)) \
@@ -106,7 +106,7 @@ You can try one yourself now:
 After getting your hands dirty with arithmetic in $Lam^2 RR^2$ and $Lam^2 RR^3$,
 you can probably tell that:
 
-- $Lam^2 RR^2$ seems to be one-dimensional, with basis $bf(e)_1 and bf(e)_2$
+- $Lam^2 RR^2$ seems to be one-dimensional, with basis $bf(e)_1 and bf(e)_2$.
 - $Lam^2 RR^3$ seems to be three-dimensional, with basis
   $bf(e)_1 and bf(e)_2$, $bf(e)_1 and bf(e)_3$, and $bf(e)_2 and bf(e)_3$.
 
@@ -124,7 +124,7 @@ without regard to order.
 More generally,
 
 #defn[
-  The notation $binom(n,k)$ denotes the number of ways to pick $k$ numbers from ${1,...,n}$.
+  The notation $binom(n,k)$ denotes the number of ways to pick $k$ distinct numbers from ${1,...,n}$, without regard to order.
 ]
 
 The name for this notation is "binomial coefficient".
@@ -155,12 +155,12 @@ the proof is recorded in @ch-pfwedge.
   What's missing from the proof?
 
   It's indeed clear that $bf(v)_i and bf(v)_j$ are _spanning_,
-  because we can expand using the axioms as we have done so.
+  because we can expand using the axioms as we have done.
   The problem is linear independence,
   because our definition of equality in $Lam^2 V$ is based on
   "can I get from one to another using the wedge product axioms?".
 
-  To be concrete, consider even the expression $bf(e)_1 and bf(e)_2$ in $RR^2$.
+  To be concrete, consider even the expression $bf(e)_1 and bf(e)_2$ in $Lam^2 RR^2$.
   It's actually not even obvious that this is nonzero.
   The statement "$bf(e)_1 and bf(e)_2 != 0$" is actually saying that
   "there is no sequence of operations we can do, using the wedge product axioms,
@@ -412,7 +412,7 @@ Let's do an example in $Lam^3 RR^3$.
   4 bf(e)_3 and bf(e)_1 and 6 bf(e)_2 &= 24 bf(e)_3 and bf(e)_1 and bf(e)_2 \
   4 bf(e)_3 and 5 bf(e)_2 and 2 bf(e)_1 &= 40 bf(e)_3 and bf(e)_2 and bf(e)_1
   $
-  We can then use anticommutativity to sort each resulting number so that
+  We can then use anticommutativity to sort each resulting term so that
   the indices are in increasing order.
   $
   75 bf(e)_1 and bf(e)_2 and bf(e)_3 &= 75 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(0 swaps needed)" \
@@ -528,17 +528,17 @@ But it's good to know conceptually this is true.
     and (7 bf(e)_1 + 8 bf(e)_2 + 9 bf(e)_3) $
   and this is the same procedure we've seen several times already:
   $ bf(e)_1 and 5 bf(e)_2 and 9 bf(e)_3 &= 45 bf(e)_1 and bf(e)_2 and bf(e)_3
-      &= 45 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(0 swaps needed)" \
+      &&= 45 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(0 swaps needed)" \
     bf(e)_1 and 6 bf(e)_3 and 8 bf(e)_2 &= 48 bf(e)_1 and bf(e)_3 and bf(e)_2
-      &= -48 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(1 swap needed)" \
+      &&= -48 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(1 swap needed)" \
     2 bf(e)_2 and 4 bf(e)_1 and 9 bf(e)_3 &= 72 bf(e)_2 and bf(e)_1 and bf(e)_3
-      &= -72 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(1 swap needed)" \
+      &&= -72 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(1 swap needed)" \
     2 bf(e)_2 and 6 bf(e)_3 and 7 bf(e)_1 &= 84 bf(e)_2 and bf(e)_3 and bf(e)_1
-      &= 84 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(2 swaps needed)" \
+      &&= 84 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(2 swaps needed)" \
     3 bf(e)_3 and 4 bf(e)_1 and 8 bf(e)_2 &= 96 bf(e)_3 and bf(e)_1 and bf(e)_2
-      &= 96 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(2 swaps needed)" \
+      &&= 96 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(2 swaps needed)" \
     3 bf(e)_3 and 5 bf(e)_2 and 7 bf(e)_1 &= 105 bf(e)_3 and bf(e)_2 and bf(e)_1
-      &= -105 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(1 swap needed)". $
+      &&= -105 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(1 swap needed)". $
   Adding up the six things gives
   $ (45 - 48 - 72 + 84 + 96 - 105) bf(e)_1 and bf(e)_2 and bf(e)_3 = 0 $
   as predicted.
@@ -570,7 +570,7 @@ So @thm-wedge-lin-indp is doing some real work here.
   &<==> "The parallelepiped formed by" bf(v)_1, bf(v)_2, bf(v)_3 "has volume" 0 \
   &<==> bf(v)_1 and bf(v)_2 and bf(v)_3 = 0. $
 
-  This gives the idea of a geometric proof to @thm-wedge-lin-indp,
+  This gives the idea of a geometric proof of @thm-wedge-lin-indp,
   although to make it a full proof one would have to more carefully define "volume".
   But it could be made to work, and could be generalized to any $k$.
 ]

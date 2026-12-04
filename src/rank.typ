@@ -79,7 +79,7 @@ I'll even draw a cartoon of it to make sure you remember.
 
   Hence, $bf(w)_i$ are linearly independent in $W$.
   By definition, they also span the subspace $im T$ of $W$,
-  and we can complete it to a basis of $W$.
+  and we can complete them to a basis of $W$.
 ]
 
 == Rank <sec-rank>

@@ -61,10 +61,11 @@ The general answer you'll get from a mathematician is this:
     If you trace your finger through the proofs in the previous chapters
     trying to replace $RR$ with $ZZ$,
     you'll find places where the lack of division will break the proof of the theorem.
-    For example, the proof of the Steinitz exchange lemma (@thm-steinitz) has fractions in it,
-    and the lemma is just false with $ZZ$ instead of $RR$.
+    For example, the proof of the Steinitz exchange lemma (@thm-steinitz) has fractions in it
+    (the exchange step fails over $ZZ$),
+    and results like @propn-50-off-basis and @thm-basis-completion are just false with $ZZ$ instead of $RR$.
 
-  - However, $QQ$, the _rational numbers_, do form a field.
+  - However, $QQ$, the _rational numbers_, does form a field.
 ]
 
 Like before, the formal definition is a list of axioms;
@@ -92,11 +93,11 @@ This book will only consider four kinds of fields as the base field of a vector 
 - $RR$, the real numbers, of course.
 - $CC$, the complex numbers, as we mentioned in the last section.
 - $QQ$, the rational numbers. Used only in @sec-norms and a few scattered optional exercises.
-- $FF_2$, the integers modulo $2$. Used only in the optional chapter @ch-lights-out.
+- $FF_2$, the integers modulo $2$. Used only in the optional @ch-lights-out.
 
 == $star.filled$ Vector spaces over $QQ$
 
-You can also replace the word "real"/"complex" with "rational", and it's also OK.
+You can also replace the word "real"/"complex" with "rational", and it's OK.
 However, the tradition is to say "$QQ$-vector space" rather than "rational vector space".
 As before, this change works fine.
 But the examples can feel quite different; these types of vector spaces come up in number theory.

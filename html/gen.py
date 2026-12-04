@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate html/main.typ (a Typst bundle with one HTML page per chapter) from blah.typ.
 
-lamv.typ stays the single source of truth for the book's structure:
+blah.typ stays the single source of truth for the book's structure:
 - everything before `#toc` is front matter (imports, `#let`s, the `#show: evan` rule);
 - each `#include "src/X.typ"` becomes its own page X.html;
 - each `#part[...]` plus whatever follows it up to the next include becomes a part page.

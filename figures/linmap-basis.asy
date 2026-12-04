@@ -15,7 +15,7 @@ label("$\vdots$", (-d,1), blue);
 dot("$\mathbf{v}_k$", (-d,0), dir(180), blue);
 dot("$\mathbf{v}_{k+1}$", (-d,-1), dir(180), blue);
 dot("$\mathbf{v}_{k+2}$", (-d,-2), dir(180), blue);
-label("$\vdots$", (-d,-3), dir(180), blue);
+label("$\vdots$", (-d,-3), blue);
 dot("$\mathbf{v}_n$", (-d,-4), dir(180), blue);
 
 label(scale(1.5)*"$W$", (d,4), red);
@@ -26,7 +26,7 @@ dot("$\mathbf{w}_k$", (d,0), dir(0), red);
 dot("$\mathbf{w}_{k+1}$", (d,-1), dir(0), red);
 dot("$\mathbf{w}_{k+2}$", (d,-2), dir(0), red);
 dot("$\mathbf{w}_{k+3}$", (d,-3), dir(0), red);
-label("$\vdots$", (d,-4), dir(0), red);
+label("$\vdots$", (d,-4), red);
 dot("$\mathbf{w}_m$", (d,-5), dir(0), red);
 
 label("$T$", (0,3), dir(90));

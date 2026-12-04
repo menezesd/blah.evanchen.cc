@@ -62,7 +62,7 @@ This is no loss of generality:
     bf(u)_m &= bf(v)_m - op("proj")_(bf(u)_1)(bf(v)_m) - dots.c - op("proj")_(bf(u)_(m-1))(bf(v)_m).
   $
   One can show the $bf(u)_i$ are pairwise orthogonal and not zero;
-  normalizing each to $bf(u)_i / |bf(u)_i|$ yields an orthonormal basis of $V$.
+  normalizing each to $bf(u)_i / (|bf(u)_i|)$ yields an orthonormal basis of $V$.
 ]
 Thus, we can generally assume our bases are orthonormal.
 

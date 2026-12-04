@@ -156,13 +156,13 @@ where $dim V = dim W$,
 there is no good way to define $det(T)$ in an intrinsic way,
 unless we commit to a choice of basis for $V$ and $W$.
 However, if all we care about is whether $T$ is an isomorphism,
-we can just choose an arbitrary convenient basis and check that matrix $M$ instead;
+we can just choose arbitrary convenient bases and check that matrix $M$ instead;
 we only care whether or not $det(M)$ happens to be zero.
 
 #cor[
-  Let $V$ and $W$ be finite dimensional vector spaces with $n = dim V = dim W$,
+  Let $V$ and $W$ be finite-dimensional vector spaces with $n = dim V = dim W$,
   and let $T : V -> W$ be a linear map.
-  Pick any basis for $V$ and $W$, and encode $T$ as a matrix $M$ in that basis.
+  Pick any bases for $V$ and $W$, and encode $T$ as a matrix $M$ in those bases.
   Then $T$ is an isomorphism if and only if $det(M) != 0$.
 ] <cor-det-nonzero>
 

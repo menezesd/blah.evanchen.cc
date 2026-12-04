@@ -22,7 +22,7 @@ In this book the most important things you'll learn about endomorphisms are:
 == Square matrices
 
 Normally, when one encodes a linear map $V -> W$ as a matrix,
-we need to pick a basis for $V$ and $W$.
+we need to pick bases for $V$ and $W$.
 For an endomorphism we agree to make things simpler,
 since there is only one vector space $V$ in play:
 #defn[
