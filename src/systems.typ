@@ -19,7 +19,7 @@ The main difference between how linear systems will be treated in this chapter
 versus how you might have handled them in school is that
 we will be a bit more general about what a "final answer" might look like.
 In high school algebra, when you were given a system of equations like
-$x + 2y = 3$ or $4x + 5y = 6$, you probably only had a three "kinds" of possible answers:
+$x + 2y = 3$ and $4x + 5y = 6$, you probably only had three "kinds" of possible answers:
 
 1. A single solution, like $(x,y) = (-1,2)$.
 2. On occasion, just "no solutions".
@@ -32,7 +32,7 @@ to say something more precise than just "there's too many to count I give up!!!"
 
 The question is, what kind of final answer are we looking for?
 In order for your teacher to ask you "solve this system of equations",
-you need to first have a mutual agreement what constitutes a final answer.
+you need to first have a mutual agreement on what constitutes a final answer.
 
 == An example of a system with lots of solutions
 
@@ -80,19 +80,19 @@ And then for each choice of ordered pair $(z,w)$,
 we have an explicit formula that tells you the unique $(x,y)$ that goes with them.
 It's hard to say we could be more "simplified" than that.
 
-If you prefer ordered pairs, we could say that the set of solutions is given by exactly
+If you prefer ordered tuples, we could say that the set of solutions is given by exactly
 $ (x,y,z,w) = (-5z-12w-11, 1/2z+2w+12, z, w) $
 for any choice of $z$ and $w$.
 
 Now, of course, this is not the _only_ way to get something that is arguably simplest form.
-For example, our strategy was to get have eliminate $x$ and $y$
+For example, our strategy was to eliminate $x$ and $y$
 but we could equally well have chosen to get rid of $z$ and $w$ instead.
 #exer[
   Show that another way to write the set of solutions would be
   $ (x,y,z,w) = (x, y, (-x-6y+61)/2, (x+10y-109)/8). $
 ]
 However, in the absence of more context, we will not yet take a position on
-whether variables are "better" than others.
+whether some variables are "better" than others.
 For now, let's just agree that our goal when we have systems of equations is this.
 
 #goal[

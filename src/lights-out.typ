@@ -135,7 +135,7 @@ Now the punch line is this:
   Solving a Lights Out puzzle is the same as finding $bf(m)_i$ vectors that sum to the given puzzle.
 ]
 
-To illustrate, let's consider the following $3 times 3$ Lights Puzzle:
+To illustrate, let's consider the following $3 times 3$ Lights Out puzzle:
 #figure(
   image("/figures/lights-out/lo-puzzle.svg", width: 3.8cm),
   caption: [A $3 times 3$ puzzle with lights $1$, $3$, $9$ on.],
@@ -253,7 +253,7 @@ and then we're done.
   Show that it's in the span of the move vectors, by considering three cases:
 
   - If the $1$ is on an "edge" (2,4,6,8), use @exer-one-light once.
-  - If the $1$ is on an "corner" (1,3,7,9), use @exer-one-light twice.
+  - If the $1$ is on a "corner" (1,3,7,9), use @exer-one-light twice.
   - If the $1$ is the "center" (5), use @exer-one-light 4 times.
 
   Conclude that $bf(m)_1$, ..., $bf(m)_9$ are indeed spanning.
@@ -270,7 +270,7 @@ and then we're done.
 == Exercises
 
 #exer[
-  Prove that every possible $2 times 2$ Lights Out has a unique solution,
+  Prove that every possible $2 times 2$ Lights Out puzzle has a unique solution,
   by showing that the $4$ move vectors form a basis.
 ]
 

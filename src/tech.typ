@@ -14,7 +14,7 @@ For typical undergraduates this material may be too confusing; skipping this cha
 
 == The official definition of vector space <sec-full-def-vspace>
 
-One of the important philosophies I tried to drive home with this chapter
+One of the important philosophies I tried to drive home in the preceding chapter
 is that anything is a vector space as long as it satisfies the axioms
 we listed in @sec-example-vspace.
 But I told you that was a white lie, because I never explained how to add or scale.
@@ -115,7 +115,7 @@ The difference here is that we are only sampling $k$ of the vectors from $S$.
   you are using just a finite subset at any moment.
 
 Anyway, the good news is most of the time we are going to only work with finite sets $S$
-when we take about things like linear combinations or choosing a basis.
+when we talk about things like linear combinations or choosing a basis.
 Thus this distinction can usually be ignored.
 
 == $star.filled$ Infinite-dimensional vector spaces <sec-inf-dim>

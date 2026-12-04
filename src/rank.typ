@@ -19,7 +19,7 @@ So, in principle you could have read this chapter before the chapter on matrices
 Suppose $T : V -> W$ is a linear map.
 There are two important subspaces associated to $T$ we'll define now.
 
-#defn[Kernel][
+#defn[Kernel and image][
   Let $T : V -> W$ be a linear map.
   - The *kernel* of $T$, denoted $ker T$, is the subspace of $V$ defined by
     $ ker T := { bf(v) in V | T(bf(v)) = bf(0) }. $
@@ -37,8 +37,8 @@ There are two important subspaces associated to $T$ we'll define now.
 
 #todo[write a LOT of examples]
 
-Below, @thm-linear-map-basis gives a picture (@fig-linmap-basis )
-that shows how you can think about how this.
+Below, @thm-linear-map-basis gives a picture (@fig-linmap-basis)
+that shows how you can think about this.
 
 #thm[Picking a basis for linear maps][
   Let $T : V -> W$ be a map of finite-dimensional vector spaces,
@@ -158,7 +158,7 @@ What does this have to do with rank? Because of this:
 
 == Example: Lagrange interpolation
 
-In a lot of situations, you might already _know_ that $dim V = dim W$
+In a lot of situations, you might already _know_ that $dim V = dim W$.
 In that case, @thm-inj-surj-full-rank plays a similar role to
 @propn-50-off-basis as a "50% off" result:
 if you want $T$ to be an isomorphism, you only need _one_ of injective or surjective.
@@ -169,7 +169,7 @@ since it doesn't reference linear algebra at all.
 Don't worry, it's related.
 
 #thm[Lagrange interpolation][
-  Suppose $(x_1, y_1)$, $(x_2, y_2)$, ..., $(x_(n+1), y_(n+1))$ are $n$ points
+  Suppose $(x_1, y_1)$, $(x_2, y_2)$, ..., $(x_(n+1), y_(n+1))$ are $n+1$ points
   with different $x$-coordinates.
   Then there exists a unique polynomial $P in PP_n$
   such that $P(x_i) = y_i$ for all $i$.
@@ -184,7 +184,7 @@ says there is a unique line joining two points.
   $ T : PP_n -> RR^(n+1) " defined by " P |-> vec(P(x_1), P(x_2), dots.v, P(x_(n+1))). $
   This is indeed a linear map because,
   well, $T(P + Q) = T(P) + T(Q)$ and $T(c P) = c T(P)$.
-  The problem is to show that $T$ is an isomorphism
+  The problem is to show that $T$ is an isomorphism.
 
   Since $dim PP_n = n+1 = dim RR^(n+1)$, by @thm-inj-surj-full-rank,
   we only need to prove $T$ is injective to obtain that it is bijective.

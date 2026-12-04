@@ -15,7 +15,7 @@ A _matrix_ is a way of _encoding_ the _outputs_ of $T$ as follows:
 
 #defn[Matrix encoding for $T : RR^n -> RR^m$][
   Suppose we have a linear map $T : RR^n -> RR^m$.
-  The matrix encoding for $T$ is the array obtained by
+  The matrix encoding for $T$ is the array obtained
   by *writing the outputs* of $T(bf(e)_1)$, ..., $T(bf(e)_n)$ as a list of *column vectors*.
   That is:
 
@@ -31,7 +31,7 @@ For example, if you had $T : RR^2 -> RR^2$ with
 $ T( vec(1,0) ) = vec(1, 3) " and " T( vec(0,1) ) = vec(2, 4)
   <==> T " encoded as " mat(1,2;3,4). $
 For brevity, we will usually just write $T = mat(1,2;3,4)$, it's shorter,
-even though it's slightly an abuse of notation..
+even though it's slightly an abuse of notation.
 
 #example(title: [Example: Projection onto $x$-axis])[
   Let $T : RR^2 -> RR^2$ be projection onto the $x$-axis.
@@ -50,7 +50,7 @@ even though it's slightly an abuse of notation..
   as in @fig-rotate-30.
   By looking at the unit circle, we see that
   $ T(bf(e)_1) = vec(cos 30 degree, sin 30 degree) = vec(sqrt(3) slash 2, 1 slash 2). $
-  The vector $bf(e)_2$ is $90 degree$ further along
+  The vector $bf(e)_2$ is $90 degree$ further along, so
   $ T(bf(e)_2) = vec(cos 120 degree, sin 120 degree) = vec(-1 slash 2, sqrt(3) slash 2). $
   Glue these together and output $T$ as the matrix
   $ T = mat(sqrt(3)/2, -1/2; 1/2, sqrt(3)/2). $
@@ -168,7 +168,7 @@ Here's an example with $m=n=2$ and $p=3$ to show you what I'm talking about.
 #ques[
   Let $T : RR^2 -> RR^2$ be a linear transform such that
   $ T( vec(1,0) ) = vec(1, 3) " and " T( vec(0,1) ) = vec(2, 4). $
-  Then let $S : RR^2 -> RR^2$ be the linear transform such that
+  Then let $S : RR^2 -> RR^3$ be the linear transform such that
   $ S( vec(1,0) ) = vec(5, 7, 9) " and " S( vec(0,1) ) = vec(6, 8, 10). $
   Evaluate $S(T(vec(1, 0)))$ and $S(T(vec(0, 1)))$.
 ] <ques-mult-1234-5678>
@@ -318,8 +318,8 @@ Then we can write a matrix in the obvious way:
         T(bf(v)_1), T(bf(v)_2), dots.c, T(bf(v)_n);
         bar.v, bar.v, , bar.v
       ),
-      m "columns"
-    ) lr(}, size:#4em) script(n "rows").
+      n "columns"
+    ) lr(}, size:#4em) script(m "rows").
   $
   Here the $i$th column is the $m$ coefficients of $T(bf(v)_i)$
   expressed in the basis $(bf(w)_i)$, from top to bottom.
@@ -330,7 +330,7 @@ Suppose we have
 $ T(bf(v)_1) &= a_11 bf(w)_1 + a_21 bf(w)_2 + ... + a_(m 1) bf(w)_m \
   T(bf(v)_2) &= a_12 bf(w)_1 + a_22 bf(w)_2 + ... + a_(m 2) bf(w)_m \
   &dots.v \
-  T(bf(v)_n) &= a_(1 n) bf(w)_1 + a_(2 n) bf(w)_2 + ... + a_(m n) bf(w)_n. $
+  T(bf(v)_n) &= a_(1 n) bf(w)_1 + a_(2 n) bf(w)_2 + ... + a_(m n) bf(w)_m. $
 Then we set the encoding as the matrix
 $
   M = mat(
@@ -341,7 +341,7 @@ $
   ).
 $
 (Notice that annoyingly, the two displays get flip-flopped in the typesetting.
-In the system of equations, $a_(m 1)$, shows up in the _upper-right_,
+In the system of equations, $a_(m 1)$ shows up in the _upper-right_,
 but it corresponds to the _bottom-left_ entry of the matrix.)
 
 We haven't really done anything new here.

@@ -4,7 +4,7 @@
 
 == Subspaces
 
-In general, when a vector space lives inside a bigger one, we use the word "subspace"
+In general, when a vector space lives inside a bigger one, we use the word "subspace".
 
 #defn[Subspace][
   Let $V$ be a vector space.
@@ -99,7 +99,7 @@ Subspaces behave nicely with respect to bases.
 
 Let's return to the quadratic polynomial example
 $ PP_2 = {a x^2 + b x + c | a, b, c in RR}. $
-You may have noticed is that somehow
+You may have noticed that somehow
 the $x^2$, $x$ and $1$ terms don't "talk to each other".
 They're totally unrelated.
 In other words, we can consider the three sets
@@ -108,11 +108,11 @@ $
   RR x &:= {b x | b in RR} \
   RR &:= {c | c in RR}.
 $
-Then $V$ quite literally consists of the "sums of these sets".
-Specifically, every element of $V$ can be written _uniquely_
+Then $PP_2$ quite literally consists of the "sums of these sets".
+Specifically, every element of $PP_2$ can be written _uniquely_
 as the sum of one element from each of these sets.
 This motivates us to write
-$ V = RR x^2 plus.o RR x plus.o RR. $
+$ PP_2 = RR x^2 plus.o RR x plus.o RR. $
 The notion which captures this formally is the *direct sum*.
 
 #defn[Direct sum of subspaces][
@@ -120,7 +120,7 @@ The notion which captures this formally is the *direct sum*.
   Let $V_1$ and $V_2$ be subsets of $V$ which are themselves vector spaces.
   Then we write $V = V_1 plus.o V_2$ and say $V$ is a *direct sum* of $V_1$ and $V_2$
   if every element from $V$ can be written uniquely as the sum
-  of an element from $V_1$ and $V_2$.
+  of an element from $V_1$ and an element from $V_2$.
 ]
 
 #example(title: [$RR^2$ is the direct sum of the $x$ and $y$ axes])[
@@ -153,7 +153,7 @@ The notion which captures this formally is the *direct sum*.
 
   - Wrap your head around the following tongue-twister:
     #align(center)[
-      $S$ is subspace $<==>$ $S$ is $op("span")(S)$.
+      $S$ is a subspace $<==>$ $S$ is $op("span")(S)$.
     ]
 
   - Come up with a better (true) tongue-twister.
@@ -187,8 +187,8 @@ The notion which captures this formally is the *direct sum*.
 
 
 #exer[
-  - Show that the odd polynomials in $PP_(100)$ form a subspace $V_1$, and compute $deg V_1$.
-  - Show that the even polynomials in $PP_(100)$ form a subspace $V_2$, and compute $deg V_2$.
+  - Show that the odd polynomials in $PP_(100)$ form a subspace $V_1$, and compute $dim V_1$.
+  - Show that the even polynomials in $PP_(100)$ form a subspace $V_2$, and compute $dim V_2$.
   - Show that $PP_(100) = V_1 plus.o V_2$.
 ]
 

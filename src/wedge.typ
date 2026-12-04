@@ -5,7 +5,7 @@
 To give you further practice with vector spaces that aren't $RR^n$ or thin variations thereof,
 we'll define a new vector space in this chapter called $Lam^k V$.
 The wedge product will really shine in @ch-dets,
-when we use them to give a better definition of determinant than you learned in school.
+when we use it to give a better definition of determinant than you learned in school.
 
 == Defining $Lam^2 V$
 
@@ -78,8 +78,8 @@ This will make a lot more sense if I show an example calculation.
     &= (5 bf(e)_1 and bf(e)_2 + 6 bf(e)_1 and bf(e)_3)
       + (8 bf(e)_2 and bf(e)_1 + 12 bf(e)_2 and bf(e)_3)
       + (12 bf(e)_3 and bf(e)_1 + 15 bf(e)_3 and bf(e)_2) \
-    &= (5 - 8)(bf(e_1) and bf(e)_2) + (6 - 12)(bf(e_1) and bf(e)_3) + (12 - 15)(bf(e_2) and bf(e)_3) \
-    &= -3 bf(e_1) and bf(e)_2 - 6 bf(e_1) and bf(e)_3 - 3 bf(e_2) and bf(e)_3.  $
+    &= (5 - 8)(bf(e)_1 and bf(e)_2) + (6 - 12)(bf(e)_1 and bf(e)_3) + (12 - 15)(bf(e)_2 and bf(e)_3) \
+    &= -3 bf(e)_1 and bf(e)_2 - 6 bf(e)_1 and bf(e)_3 - 3 bf(e)_2 and bf(e)_3.  $
 ]
 
 You can try one yourself now:
@@ -194,7 +194,7 @@ You might already recognize it:
   caption: [The wedge $bf(v) and bf(w)$ measures the signed area of a parallelogram.],
 ) <fig-wedge-area>
 
-Here's what I will try to convince you this section:
+Here's what I will try to convince you of in this section:
 #idea[
   The wedge product $bf(v) and bf(w)$ is meant to interpret
   the signed area of the parallelogram formed by $bf(v)$ and $bf(w)$.
@@ -207,7 +207,7 @@ Here, by "signed" area, we have to adopt a convention.
 We'll agree that when reading $bf(v) and bf(w)$,
 
 - The area is considered positive if going from $bf(v)$ to $bf(w)$ goes counterclockwise;
-- The area is considered negative if going from $bf(w)$ to $bf(v)$ goes clockwise.
+- The area is considered negative if going from $bf(v)$ to $bf(w)$ goes clockwise.
 
 So $bf(e)_1 and bf(e)_2$ really is the unit square with area considered as $+1$.
 
@@ -224,11 +224,11 @@ has to correspond to what you think of as the area of the parallelogram.#footnot
   (What does it really mean to say a unit circle has area $pi$ but a unit square has area $1$?
   If you really want to know, check out "Formal Definition" under the
   #link("https://en.wikipedia.org/wiki/Area#Formal_definition")[Wikipedia article for "Area"].
-  But this is a undergraduate linear algebra class
-  and I don't want to turn it into measure theory class.)
+  But this is an undergraduate linear algebra class
+  and I don't want to turn it into a measure theory class.)
 ]
 
-=== Scaling axiom: corresponds to scaling the side of length
+=== Scaling axiom: corresponds to scaling a side length
 
 The axiom
 $ (c dot bf(v)) and bf(w) = bf(v) and (c dot bf(w)) = c(bf(v) and bf(w)) $
@@ -255,10 +255,12 @@ This is the hardest axiom to see, so we take this in a few steps.
 
 To draw a simple special case for motivation,
 let's first consider $bf(w) = bf(e)_1$.
-What's the area of parallelogram formed by a general vector $bf(v)$
+What's the area of a parallelogram formed by a general vector $bf(v)$
 together with the unit vector $bf(e)_1$?
 Because it's base times height, and our base is a unit vector along the
-positive $x$-axis, that should just correspond to the $y$-coordinate of $bf(v)$.
+positive $x$-axis, that should just correspond to the $y$-coordinate of $bf(v)$
+(or rather, minus the $y$-coordinate under our sign convention,
+since going from $bf(v)$ to $bf(e)_1$ is clockwise when $y > 0$).
 This is shown in @fig-wedge-distrib0.
 
 #figure(
@@ -282,7 +284,7 @@ The general case is the same idea, except we will want to
 view altitudes to $bf(w)$ rather than to the $x$-axis.
 Let's first see what the axiom says if we draw a general picture:
 following @fig-wedge-distrib1,
-we want the two shaded areas in the left figure sum to the one on the right.
+we want the two shaded areas in the left figure to sum to the one on the right.
 
 #figure(
   image("/figures/wedge-distrib1.svg", width: auto),
@@ -323,7 +325,7 @@ This may have seemed like a weird definition when you first saw it.
 
 But let's compare that with what happens if we take the wedge product
 of the same two vectors in $RR^3$, in our notation:
-$ bf(a) times bf(b) &= (a_1 bf(e)_1 + a_2 bf(e)_2 + a_3 bf(e)_3) and (b_1 bf(e)_1 + b_2 bf(e)_2 + b_3 bf(e)_3) \
+$ bf(a) and bf(b) &= (a_1 bf(e)_1 + a_2 bf(e)_2 + a_3 bf(e)_3) and (b_1 bf(e)_1 + b_2 bf(e)_2 + b_3 bf(e)_3) \
   &= a_1 bf(e)_1 and (b_1 bf(e)_1 + b_2 bf(e)_2 + b_3 bf(e)_3)
     + a_2 bf(e)_2 and (b_1 bf(e)_1 + b_2 bf(e)_2 + b_3 bf(e)_3) \
   &#h(8em) + a_3 bf(e)_3 and (b_1 bf(e)_1 + b_2 bf(e)_2 + b_3 bf(e)_3) \
@@ -447,13 +449,13 @@ albeit stopping short of real proofs because we didn't want to rigorously define
 We mention briefly, just for motivation, that the same thing works for any $k > 2$.
 
 For example, take $k=3$.
-This time, the right way to think about
+This time, the right way to think about the equation
 from our earlier example is this:
 #idea[
   The equation
   $ bf(v)_1 and bf(v)_2 and bf(v)_3 = -90 bf(e)_1 and bf(e)_2 and bf(e)_3 $
-  should be thought of saying
-  the _parallelepiped_ made by $bf(v)_1 and bf(v)_2 and bf(v)_3$ has _signed volume_
+  should be thought of as saying
+  the _parallelepiped_ made by $bf(v)_1$, $bf(v)_2$, and $bf(v)_3$ has _signed volume_
   equal to $-90$ times that of the unit cube $bf(e)_1 and bf(e)_2 and bf(e)_3$.
 ]
 
@@ -504,7 +506,7 @@ But it's good to know conceptually this is true.
   Conversely, suppose the vectors are linearly independent.
   Then we can extend $bf(v)_1$, ..., $bf(v)_k$ to a full basis of $V$
   for some choice of $n-k$ other vectors by @thm-basis-completion.
-  Then $Lam^k V$ has an correct $binom(n,k)$-dimensional basis
+  Then $Lam^k V$ has a $binom(n,k)$-element basis
   which includes $bf(v)_1 and ... and bf(v)_k$ as one of the basis elements,
   so in particular it cannot be zero.
 ]
