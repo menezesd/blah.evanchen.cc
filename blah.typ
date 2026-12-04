@@ -69,6 +69,9 @@
 #include "src/rank.typ"
 #pagebreak()
 
+#include "src/endo.typ"
+#pagebreak()
+
 #include "src/dets.typ"
 #pagebreak()
 

@@ -1,11 +1,7 @@
 #import "@local/evan:1.0.0":*
 
-= Endomorphisms and determinants <ch-dets>
+= Determinants <ch-dets>
 
-There is a special word for a linear map from a space to itself:
-#defn[
-  An *endomorphism* is a linear map $T : V -> V$.
-]
 In this chapter we will only talk about endomorphisms.
 Like with dimension and rank, the concept of determinant is critical:
 #tip[

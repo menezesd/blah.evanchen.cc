@@ -351,6 +351,14 @@ we first pick a basis for each space and then treat $V$ and $W$ like we did $RR^
 
 #todo[examples with $PP_n$]
 
+== Similar matrices
+
+#defn[
+  Two $m times n$ matrices $M$ and $N$ are _similar_ if there exists
+  a single linear map $T : V -> W$, where $dim V = n$ and $dim W = m$,
+  such that $T$ can be
+]
+
 == Exercises
 
 #exer[

@@ -1,6 +1,6 @@
 #import "@local/evan:1.0.0":*
 
-= Practical determinant calculation
+= Practical determinant calculation <ch-compdet>
 
 == The impractical Leibniz formula for the determinant
 
