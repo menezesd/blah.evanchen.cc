@@ -119,9 +119,9 @@ However, they may not be obviously related at first:
   Let $T : V -> W$ be a linear map.
 
   - We say $T$ is *injective* if,
-    for every $bf(w) in W$, there is _at least_ one $bf(v)$ such that $T(bf(v)) = bf(w)$.
-  - We say $T$ is *surjective* if,
     for every $bf(w) in W$, there is _at most_ one $bf(v)$ such that $T(bf(v)) = bf(w)$.
+  - We say $T$ is *surjective* if,
+    for every $bf(w) in W$, there is _at least_ one $bf(v)$ such that $T(bf(v)) = bf(w)$.
   - We say $T$ is *bijective* or an *isomorphism* if,
     for every $bf(w) in W$, there is _exactly_ one $bf(v)$ such that $T(bf(v)) = bf(w)$.
     In this case, we also write $V tilde.equiv W$.
