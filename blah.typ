@@ -82,6 +82,9 @@
 #pagebreak()
 
 #part[Phase III --- Systems of equations]
+#include "src/systems.typ"
+#pagebreak()
+
 #include "src/echelon.typ"
 #pagebreak()
 

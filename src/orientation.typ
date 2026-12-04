@@ -1,6 +1,6 @@
 #import "@local/evan:1.0.0":*
 
-= Orientation
+= Orientation <ch-orientation>
 
 There are two things that I'd like every student to know
 before diving into the actual math.
